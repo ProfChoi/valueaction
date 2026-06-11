@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.dataset.theme="modern";</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>가치·자기실현 대시보드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f1c18;        /* 먹색 */
+  --hanji:#f7f3ea;      /* 한지 */
+  --hanji-deep:#efe8d8;
+  --indigo:#2b4a6f;     /* 쪽빛 */
+  --indigo-soft:#dfe7f0;
+  --vermilion:#b4452e;  /* 인주(낙관) */
+  --sage:#6b7d5e;
+  --line:#e2d9c4;
+  --line-soft:#ece5d3;
+  --paper:#fffdf8;
+  --ink-soft:#4a443a;
+  --muted:#8a8068;
+  --shadow:0 1px 2px rgba(33,29,23,.05),0 4px 16px rgba(33,29,23,.05);
+  --shadow-hover:0 2px 4px rgba(33,29,23,.06),0 10px 28px rgba(33,29,23,.09);
+  --font-head:'Noto Serif KR',serif;
+  --accent:#b4452e;
+  --badge-sage-bg:#e7ecdf; --badge-sage-fg:#55663f;
+  --badge-due-bg:#f6e3de;
+  --bg-glow:radial-gradient(ellipse 80% 60% at 50% -10%, #fffef9 0%, transparent 60%);
+}
+html[data-theme="modern"]{
+  --ink:#14253a; --ink-soft:#3c4d63;
+  --hanji:#ffffff; --hanji-deep:#eef2f6; --paper:#ffffff;
+  --indigo:#1e4868; --indigo-soft:#d8e4ef;
+  --vermilion:#c0463b; --sage:#2e7d5b; --gold:#9a6b2f;
+  --line:#dde4ec; --line-soft:#e6ecf2; --muted:#5b6b7e;
+  --shadow:0 1px 2px rgba(20,37,58,.04),0 6px 18px rgba(20,37,58,.05);
+  --shadow-hover:0 2px 5px rgba(20,37,58,.06),0 12px 28px rgba(20,37,58,.09);
+  --font-head:'IBM Plex Sans KR',sans-serif;
+  --accent:#1e4868;
+  --badge-sage-bg:#ddeae3; --badge-sage-fg:#2e7d5b;
+  --badge-due-bg:#f3dedc;
+  --bg-glow:none;
+}
+html[data-theme="modern"] .brush{display:none}
+html[data-theme="modern"] header{border-bottom:1px solid var(--line);padding-bottom:22px}
+html[data-theme="modern"]{font-weight:400}
+html[data-theme="modern"] body{font-weight:400}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--hanji);color:var(--ink);font-weight:300;line-height:1.65;background-image:var(--bg-glow)}
+h1,h2,h3,.serif{font-family:var(--font-head)}
+
+header{padding:36px 32px 0}
+.brand-row{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h1{font-size:1.8rem;font-weight:900;letter-spacing:-0.035em;line-height:1.2}
+header .sub{color:var(--muted);font-size:.86rem;margin-top:7px}
+#saveState{font-size:.76rem;color:var(--sage);display:flex;align-items:center;gap:6px}
+#saveState::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 3px rgba(107,125,94,.18);flex:none}
+.brush{display:block;width:100%;height:14px;margin-top:16px;opacity:.85}
+
+nav{display:flex;gap:2px;padding:0 32px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{appearance:none;border:none;background:none;font-family:var(--font-head);font-size:.93rem;font-weight:600;color:var(--muted);padding:13px 15px;cursor:pointer;white-space:nowrap;position:relative;transition:color .18s}
+nav button:hover{color:var(--ink)}
+nav button.active{color:var(--ink)}
+nav button.active::after{content:'';position:absolute;left:12px;right:12px;bottom:-1px;height:3px;background:var(--accent);border-radius:3px 3px 0 0}
+nav button:focus-visible{outline:2px solid var(--indigo);outline-offset:-2px}
+
+main{max-width:1080px;margin:0 auto;padding:32px}
+section.tab{display:none}
+section.tab.active{display:block}
+.tab-intro{margin-bottom:24px;padding-left:14px;border-left:3px solid var(--indigo)}
+.tab-intro h2{font-size:1.2rem;font-weight:700;margin-bottom:4px}
+.tab-intro p{color:var(--muted);font-size:.88rem;max-width:680px}
+
+.card{background:var(--paper);border:1px solid var(--line-soft);border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h3{font-size:1rem;font-weight:600;margin-bottom:10px}
+label{display:block;font-size:.8rem;font-weight:500;color:var(--muted);margin:10px 0 4px}
+input[type=text],input[type=date],textarea,select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:.9rem;background:var(--hanji);color:var(--ink)}
+textarea{resize:vertical;min-height:64px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--indigo);outline-offset:-1px}
+
+.btn{appearance:none;border:1px solid var(--ink);background:var(--ink);color:var(--hanji);padding:9px 18px;border-radius:9px;font-size:.85rem;font-weight:500;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--indigo);border-color:var(--indigo)}
+.btn.ghost{background:none;color:var(--ink)}
+.btn.ghost:hover{background:var(--hanji-deep)}
+.btn.small{font-size:.8rem;padding:0 14px;height:31px;display:inline-flex;align-items:center;line-height:1;margin:0;vertical-align:middle}
+.btn.xs{font-size:.77rem;padding:0 11px;height:28px;display:inline-flex;align-items:center;line-height:1;border-radius:5px;margin:0;vertical-align:middle;font-weight:500;color:inherit}
+.btn.xs:not(.ghost){color:var(--hanji)}
+.btn.danger{border-color:var(--vermilion);color:var(--vermilion);background:none}
+.btn.danger:hover{background:var(--vermilion);color:#fff}
+.btn:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+
+/* 가치 카드 */
+.value-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:20px}
+.vcard{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fff;cursor:pointer;text-align:center;font-size:.88rem;transition:all .15s}
+.vcard:hover{border-color:var(--indigo)}
+.vcard.selected{background:var(--indigo);color:#fff;border-color:var(--indigo);font-weight:500}
+.vcard .cat{display:block;font-size:.68rem;color:var(--muted);margin-top:2px}
+.vcard.selected .cat{color:var(--indigo-soft)}
+
+.top-values{counter-reset:vrank}
+.tv-item{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.tv-item::before{counter-increment:vrank;content:counter(vrank);font-family:var(--font-head);font-size:1.4rem;font-weight:700;color:var(--vermilion);min-width:28px;line-height:1.2}
+.tv-item .tv-body{flex:1}
+.tv-item .tv-name{font-family:var(--font-head);font-weight:600;font-size:1rem}
+.tv-item textarea{margin-top:6px;min-height:48px}
+.tv-ctrl{display:flex;flex-direction:column;gap:4px}
+
+/* 목표 */
+.goal{background:var(--paper);border:1px solid var(--line-soft);border-radius:14px;padding:17px 19px;margin-bottom:12px;box-shadow:var(--shadow)}
+.goal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.goal-title{font-family:var(--font-head);font-weight:600;font-size:1rem}
+.badge{display:inline-block;font-size:.69rem;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--hanji-deep);color:var(--ink-soft);margin-right:5px;margin-top:5px;letter-spacing:.02em}
+.badge.value{background:var(--indigo-soft);color:var(--indigo)}
+.badge.horizon{background:var(--badge-sage-bg);color:var(--badge-sage-fg)}
+.badge.due{background:var(--badge-due-bg);color:var(--vermilion)}
+.goal .meta{font-size:.82rem;color:var(--muted);margin-top:6px;white-space:pre-line}
+.progress-wrap{margin-top:12px}
+.progress-bar{height:8px;background:var(--hanji-deep);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--indigo),var(--sage));border-radius:99px;transition:width .3s}
+.progress-row{display:flex;align-items:center;gap:10px;margin-top:6px}
+input[type=range]{flex:1;accent-color:var(--indigo)}
+.pct{font-size:.8rem;color:var(--muted);min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+
+/* 대시보드 */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px}
+.stat{background:var(--paper);border:1px solid var(--line-soft);border-radius:14px;padding:18px 16px 15px;text-align:center;box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s}
+.stat:hover{box-shadow:var(--shadow-hover);transform:translateY(-1px)}
+.stat .num{font-family:var(--font-head);font-size:2.1rem;font-weight:700;color:var(--ink);letter-spacing:-0.03em;line-height:1.1}
+.stat .lbl{font-size:.78rem;color:var(--muted);margin-top:2px}
+.stat .bar{height:7px;background:var(--hanji-deep);border-radius:99px;overflow:hidden;margin-top:9px}
+.stat .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--indigo),var(--sage));transition:width .3s}
+.stat .bar i.full{background:var(--sage)}
+.align-list{font-size:.85rem;color:var(--muted)}
+.align-list li{margin:4px 0 4px 18px}
+.checkin-log{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.checkin-item{font-size:.85rem;padding:10px 0;border-bottom:1px solid var(--hanji-deep)}
+.checkin-item .d{font-weight:500;color:var(--indigo)}
+.empty{color:var(--muted);font-size:.85rem;padding:18px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+.theory{font-size:.74rem;color:var(--muted);margin-top:14px;padding-top:10px;border-top:1px dashed var(--line)}
+details.hint{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+details.hint summary{cursor:pointer;font-weight:500;color:var(--indigo);list-style:none}
+details.hint summary::before{content:'▸ ';font-size:.7rem}
+details.hint[open] summary::before{content:'▾ '}
+details.hint .hint-body{margin-top:6px;padding:10px 12px;background:var(--hanji);border-left:3px solid var(--indigo-soft);border-radius:0 6px 6px 0;line-height:1.7}
+details.hint .ex{color:var(--ink);font-weight:400}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip-row .lbl{font-size:.72rem;color:var(--muted);align-self:center}
+.chip{font-size:.74rem;padding:3px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer;background:#fff;color:var(--muted);font-family:inherit}
+.chip:hover{border-color:var(--indigo)}
+.chip.on{background:var(--indigo);border-color:var(--indigo);color:#fff;font-weight:500}
+.chip:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.daychip{font-size:.68rem;padding:2px 6px;border-radius:5px;min-width:24px;text-align:center}
+.matrix{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}
+.matrix th,.matrix td{border:1px solid var(--line);padding:7px 8px;text-align:center}
+.matrix th{background:var(--hanji-deep);font-weight:500;font-size:.78rem}
+.matrix td:first-child,.matrix th:first-child{text-align:left;font-family:var(--font-head);font-weight:600}
+.matrix .dot{color:var(--indigo);font-size:1.05rem}
+.matrix .warn{color:var(--vermilion);font-size:.72rem;font-weight:500}
+.matrix .ok{color:var(--sage);font-size:.72rem}
+.ex-inline{font-size:.76rem;color:var(--muted);margin:2px 0 4px}
+.step-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.step-nav .spacer{flex:1}
+.step-nav .next{background:var(--indigo);border-color:var(--indigo)}
+.step-nav .next:hover{background:var(--ink);border-color:var(--ink)}
+.sg-group{margin-bottom:26px}
+.sg-group-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:8px 0 8px 12px;border-left:4px solid var(--indigo);margin-bottom:10px}
+.sg-group-head .t{font-family:var(--font-head);font-weight:700;font-size:1.02rem}
+.sg-group-head .cnt{font-size:.76rem;color:var(--muted)}
+.sg-group .goal{margin-left:16px}
+.sg-empty{margin-left:16px;font-size:.82rem;color:var(--vermilion);padding:10px 14px;border:1px dashed var(--vermilion);border-radius:8px;background:#fff}
+details.chain{margin-top:10px;font-size:.8rem}
+details.chain summary{cursor:pointer;color:var(--indigo);font-weight:500;list-style:none;font-size:.78rem}
+details.chain summary::before{content:'▸ ';font-size:.68rem}
+details.chain[open] summary::before{content:'▾ '}
+.chain-body{margin-top:6px;background:var(--hanji);border-radius:8px;padding:10px 14px;color:var(--muted);line-height:1.7}
+.chain-body b{color:var(--ink);font-family:var(--font-head)}
+.chain-body .arrow{color:var(--vermilion);font-weight:700;padding:0 2px}
+.chain-body .now{color:var(--ink);font-weight:500}
+.task-list{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.task{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:.86rem}
+.task input[type=checkbox]{width:15px;height:15px;accent-color:var(--indigo);flex:none;cursor:pointer}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.task .del{margin-left:auto;border:none;background:none;color:var(--muted);cursor:pointer;font-size:.8rem;padding:2px 6px}
+.task .del:hover{color:var(--vermilion)}
+.task-add{display:flex;gap:6px;margin-top:8px}
+.task-add input{flex:1;padding:6px 9px;font-size:.84rem}
+.auto-note{font-size:.74rem;color:var(--sage)}
+.ritual{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.ritual label{display:flex;align-items:center;gap:9px;font-size:.88rem;color:var(--ink);font-weight:300;margin:0;cursor:pointer}
+.ritual input{width:16px;height:16px;accent-color:var(--indigo);flex:none}
+.snap{font-size:.76rem;color:var(--muted)}
+.golink{color:var(--indigo);font-weight:500;text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
+.golink:hover{color:var(--vermilion)}
+.map-legend{font-size:.76rem;color:var(--muted);margin-bottom:10px}
+#mapBox svg{min-width:1100px;display:block}
+.mnode{cursor:pointer}
+.mnode text{font-family:'Noto Sans KR',sans-serif;fill:var(--ink);font-size:12px}
+.mcol{font-family:var(--font-head);font-weight:700;font-size:14px;fill:var(--ink)}
+.mlink{fill:none;stroke-opacity:.5;stroke-width:1.5}
+.dim{opacity:.1;transition:opacity .2s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-row">
+    <div>
+      <h1>가치 · 자기실현 대시보드</h1>
+      <div class="sub">가치 명료화 → 자기실현 비전 → 중장기·단기 목표 → 실행 점검</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+      <div id="saveState">저장 상태 확인 중…</div>
+      <button class="btn xs ghost" type="button" id="themeBtn" onclick="toggleTheme()">테마 · 한지</button>
+    </div>
+  </div>
+  <svg class="brush" viewBox="0 0 1016 14" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 8 Q 120 2, 260 7 T 520 6 T 780 8 T 1016 5" stroke="#211d17" stroke-width="1.6" fill="none" opacity=".5" stroke-linecap="round"/>
+    <path d="M0 9 Q 180 5, 360 8 T 700 7 T 1016 8" stroke="#b4452e" stroke-width=".8" fill="none" opacity=".35" stroke-linecap="round"/>
+  </svg>
+</header>
+
+<nav role="tablist">
+  <button class="active" data-tab="map">🗺 연결 지도</button>
+  <button data-tab="dash">📊 대시보드</button>
+  <button data-tab="values">① 가치 명료화</button>
+  <button data-tab="vision">② 자기실현 비전</button>
+  <button data-tab="long">③ 중장기 목표</button>
+  <button data-tab="short">④ 단기 목표</button>
+  <button data-tab="review">⑤ 주간 점검</button>
+</nav>
+
+<main>
+
+<!-- 연결 지도 -->
+<section class="tab active" id="tab-map">
+  <div class="tab-intro">
+    <h2>가치 → 목표 → 실행 연결 지도</h2>
+    <p>지금 내가 어디에 있는지를 구조로 봅니다. 노드의 채움이 진행률이고, 노드를 클릭하면 그 항목이 속한 사슬만 밝게 남습니다. 연결선이 없는 노드는 정렬 점검이 필요한 곳입니다.</p>
+  </div>
+  <div class="card" style="overflow-x:auto">
+    <div id="mapLegend" class="map-legend"></div>
+    <div id="mapBox"></div>
+  </div>
+</section>
+
+<!-- 대시보드 -->
+<section class="tab" id="tab-dash">
+  <div class="tab-intro">
+    <h2>실행 현황 한눈에 보기</h2>
+    <p>가치 → 비전 → 목표 → 실행의 정렬(alignment) 상태와 진행률을 확인합니다.</p>
+  </div>
+  <div class="stat-row" id="statRow"></div>
+  <div class="card">
+    <h3>가치–목표 정렬 점검</h3>
+    <ul class="align-list" id="alignList"></ul>
+  </div>
+  <div class="card">
+    <h3>마감 임박 단기 목표 (14일 이내)</h3>
+    <div id="dueSoon"></div>
+  </div>
+  <div class="card">
+    <h3>최근 주간 점검</h3>
+    <div id="recentCheckin"></div>
+  </div>
+  <div class="card">
+    <h3>데이터 내보내기 · 백업</h3>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px">작성한 내용을 개인 PC에 보관합니다. Word는 전체 보고서, Excel은 목표·과업 일람표, JSON은 복원 가능한 전체 백업입니다.</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <button class="btn xs" onclick="exportWord()">📄 Word 보고서 (.doc)</button>
+      <button class="btn xs" onclick="exportCSV()">📊 Excel 표 (.csv)</button>
+      <button class="btn xs ghost" onclick="exportJSON()">전체 백업</button>
+      <label class="btn xs ghost" style="cursor:pointer">백업 복원<input type="file" accept=".json,application/json" style="display:none" onchange="importJSON(event)"></label>
+      <button class="btn xs ghost" type="button" onclick="togglePasteRestore()">붙여넣기 복원</button>
+      <button class="btn xs ghost" style="margin-left:auto;border-color:var(--vermilion);color:var(--vermilion)" onclick="confirm2(this,'⚠ 한 번 더 클릭 시 전체 삭제',doFullReset)">전체 초기화</button>
+    </div>
+    <div id="pasteRestoreBox" style="display:none;margin-top:10px">
+      <p class="snap" style="margin-bottom:6px">백업 파일(.json)을 메모장 등으로 열어 내용 전체를 복사한 뒤 아래에 붙여넣으십시오.</p>
+      <textarea id="pasteRestoreTa" rows="4" placeholder='{"selected":[ ... ]} 형식의 백업 내용'></textarea>
+      <div style="margin-top:8px"><button class="btn xs" type="button" onclick="restoreFromText(document.getElementById('pasteRestoreTa').value)">복원 실행</button></div>
+    </div>
+    <div id="backupMsg" class="snap" style="margin-top:8px"></div>
+    <p class="snap" style="margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)">🔒 이 도구에는 서버가 없습니다. 입력 내용은 이 브라우저에만 저장되며 외부로 전송되지 않습니다 — 인터넷을 끊어도 작동하는 것으로 직접 확인하실 수 있습니다. 단, AI 버튼 사용 시에만 해당 목표 텍스트가 선택하신 AI 제공자에게 전송됩니다.</p>
+  </div>
+</section>
+
+<!-- ① 가치 -->
+<section class="tab" id="tab-values">
+  <div class="tab-intro">
+    <h2>① 핵심 가치 명료화</h2>
+    <p>끌리는 가치를 자유롭게 선택한 뒤, 가장 중요한 5개를 우선순위로 정하고 각 가치가 자신에게 어떤 의미인지 적어보십시오. 가치는 도달점이 아니라 살아가는 방향입니다.</p>
+  </div>
+  <div class="card">
+    <h3>가치 카드 선택 <span style="font-weight:300;font-size:.8rem;color:var(--muted)">(클릭하여 선택/해제)</span></h3>
+    <div class="value-grid" id="valueGrid"></div>
+    <label for="customValue">목록에 없는 가치 직접 추가</label>
+    <div style="display:flex;gap:8px">
+      <input type="text" id="customValue" placeholder="예: 청렴, 풍류 …">
+      <button class="btn small" onclick="addCustomValue()">추가</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>나의 상위 5개 가치 (위에서 선택한 것 중 ▲▼로 순위 조정)</h3>
+    <details class="hint" open><summary>의미 작성 길라잡이 — 여기는 '왜', 미래의 모습은 ② 탭에서</summary>
+      <div class="hint-body">
+        다음 질문에 답하듯 쓰십시오: <b>"이 가치는 내게 왜 중요한가?"</b> / <b>"무너졌을 때 나는 무엇을 잃는가?"</b> / <b>"어떤 경험이 이 가치를 만들었나?"</b><br>
+        이루어진 미래의 장면은 여기 쓰지 않습니다 — 그것은 ② 탭의 몫입니다. 여기서는 정의와 이유만.<br>
+        <span class="ex">예1) 성장 — 멈춰 있다는 느낌은 내게 죽어 있는 것과 같다. 배우는 동안에만 나는 나답다.</span><br>
+        <span class="ex">예2) 기여 — 받은 것을 다음 사람에게 건네는 순환이 내 일의 이유다. 혼자만 아는 지식은 미완성이라고 믿는다.</span>
+      </div>
+    </details>
+    <div class="top-values" id="topValues"></div>
+  </div>
+  <p class="theory">근거: Schwartz 기본가치이론(보편적 가치 구조), 수용전념치료(ACT)의 가치 명료화 작업 — 가치는 목표와 달리 '완료'되지 않는 지속적 방향이며, 가치 기반 행동이 심리적 유연성과 안녕감을 높입니다(Hayes et al., 2012).</p>
+</section>
+
+<!-- ② 비전 -->
+<section class="tab" id="tab-vision">
+  <div class="tab-intro">
+    <h2>② 자기실현 비전</h2>
+    <p>상위 가치가 온전히 구현된 5–10년 후의 자기 모습을 서술합니다. "무엇을 이뤘는가"보다 "어떤 사람으로 어떻게 기능하고 있는가"를 중심으로 쓰십시오.</p>
+  </div>
+  <div class="card">
+    <h3>1단계 · 가치별 실현 모습 <span style="font-weight:300;font-size:.8rem;color:var(--muted)">(①에서 정한 상위 가치가 자동으로 나타납니다)</span></h3>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px">각 가치가 온전히 구현된 미래의 한 장면을 구체적 행동·상태로 적으십시오. 이것이 비전의 재료가 됩니다.</p>
+    <details class="hint" open><summary>장면 작성 길라잡이 — 공식: 언제 + 어디서 + 무엇을 하고 있고 + 어떤 느낌인가</summary>
+      <div class="hint-body">
+        ①의 의미가 <b>"왜 중요한가"(이유)</b>였다면, 여기는 <b>"이루어지면 어떤 모습인가"(미래의 장면)</b>입니다.<br>
+        영화의 한 장면을 찍듯, 카메라에 담길 수 있는 구체적 모습으로 씁니다. "행복하다" 같은 추상어 대신 행동을 쓰십시오.<br>
+        <span class="ex">예1) 자율 — 화요일 오전, 누구의 승인도 필요 없는 내 연구소 책상에서 그날 가장 중요하다고 스스로 정한 원고를 쓰고 있다. 일정표는 내가 짰고, 내가 바꿀 수 있다.</span><br>
+        <span class="ex">예2) 기여 — 내 교재로 공부한 수험생에게서 "선생님 책 덕분에 합격했습니다"라는 메일을 받고, 다음 개정판에 반영할 메모를 적고 있다.</span>
+      </div>
+    </details>
+    <div id="valueVisionBox"></div>
+  </div>
+  <div class="card">
+    <h3>2단계 · 통합 비전 진술문 <span style="font-weight:300;font-size:.8rem;color:var(--muted)">(위 가치별 장면들을 하나의 서사로 종합)</span></h3>
+    <details class="hint" open><summary>진술문 작성 길라잡이 — 3단계 작성법과 예시</summary>
+      <div class="hint-body">
+        <b>1단계.</b> 위 가치별 장면들에서 반복해 등장하는 동사·명사를 찾으십시오 (예: 쓰다, 가르치다, 내 책상, 아침).<br>
+        <b>2단계.</b> 그 단어들로 정체성 한 단어를 정하십시오 (예: 융합 지식인, 쓰는 사람, 길을 내는 선생).<br>
+        <b>3단계.</b> 아래 틀 중 하나로 3~5문장을 쓰십시오. 거칠어도 됩니다 — 초고는 수정하면 됩니다.<br><br>
+        틀A (정체성형): "나는 [정체성]으로서, [핵심 활동]을 통해 [가치 1·2·3]을 살아내며, [누구]에게 [무엇]을 남긴다."<br>
+        틀B (타인의 목소리형): 10년 후 가장 가까운 사람이 나를 소개하는 한 문단을 그 사람의 목소리로 쓰기.<br>
+        틀C (하루 묘사형): 비전이 실현된 평범한 하루의 아침–낮–저녁을 시간 순서로 묘사하기.<br><br>
+        <span class="ex">예1 (틀A) 나는 상담과 기술을 잇는 융합 지식인으로서, 쓰고 가르치고 만드는 일을 통해 성장·자율·기여를 살아내며, 상담자들에게 더 단단한 공부의 길을 남긴다.</span><br>
+        <span class="ex">예2 (틀B) "그는 조직을 떠나 자기 이름으로 일하면서 오히려 더 많은 사람을 가르치게 된 사람이다. 아침엔 읽고, 낮엔 쓰고, 저녁엔 걷는다. 그의 책은 합격생들의 책장에 꽂혀 있다."</span><br>
+        <span class="ex">예3 (틀C) 아침 6시 반, 25분의 독서로 하루를 연다. 오전엔 내 연구소에서 다음 책의 원고를 쓰고, 오후엔 온라인 강의 질문에 답한다. 저녁엔 자전거로 강변을 달리고, 잠들기 전 붓을 들어 오늘의 한 글자를 쓴다.</span>
+      </div>
+    </details>
+    <textarea id="visionStatement" rows="5" placeholder="틀A·B·C 중 하나를 빌려 첫 문장을 시작해 보십시오. 예: 나는 ___로서, ___을 통해 ___을 살아내며…"></textarea>
+  </div>
+
+  <div class="card">
+    <h3>3단계 · 영역별 비전과 가치 연결 <span style="font-weight:300;font-size:.8rem;color:var(--muted)">(각 영역 아래 가치 칩을 클릭해 연결하십시오)</span></h3>
+    <div class="form-grid">
+      <div>
+        <label for="vWork">일 · 기여</label>
+        <div class="ex-inline">예: 출간한 교재가 해마다 개정되며 읽히고, 강의는 내가 고른 주제만 한다</div>
+        <textarea id="vWork" rows="3"></textarea>
+        <div class="chip-row" data-domain="work"><span class="lbl">연결 가치:</span></div>
+      </div>
+      <div>
+        <label for="vGrowth">배움 · 성장</label>
+        <div class="ex-inline">예: 매일 아침 25분 독서가 10년째 이어져 있고, 1년에 한 분야씩 새로 공부한다</div>
+        <textarea id="vGrowth" rows="3"></textarea>
+        <div class="chip-row" data-domain="growth"><span class="lbl">연결 가치:</span></div>
+      </div>
+      <div>
+        <label for="vRelation">관계 · 연결</label>
+        <div class="ex-inline">예: 깊이 신뢰하는 동료 서너 명과 정기적으로 만나 서로의 작업을 봐준다</div>
+        <textarea id="vRelation" rows="3"></textarea>
+        <div class="chip-row" data-domain="relation"><span class="lbl">연결 가치:</span></div>
+      </div>
+      <div>
+        <label for="vHealth">건강 · 일상</label>
+        <div class="ex-inline">예: 주 3회 자전거로 출근하고, 계절마다 하루는 산사에서 비워낸다</div>
+        <textarea id="vHealth" rows="3"></textarea>
+        <div class="chip-row" data-domain="health"><span class="lbl">연결 가치:</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>가치 × 영역 연결 지도 <span style="font-weight:300;font-size:.8rem;color:var(--muted)">(칩을 클릭하면 자동으로 갱신됩니다)</span></h3>
+    <div id="valueDomainMatrix"></div>
+    <div style="margin-top:14px"><button class="btn" id="visionSaveBtn" onclick="saveVision(true)">비전 저장</button></div>
+  </div>
+  <p class="theory">근거: Maslow의 자기실현(self-actualization), Rogers의 충분히 기능하는 사람(fully functioning person) — 자기실현은 결과가 아니라 경험에 개방적이고 유기체적으로 살아가는 과정적 상태입니다. 가능자기(possible selves; Markus & Nurius, 1986)를 구체적으로 그릴수록 동기 조절력이 높아집니다.</p>
+</section>
+
+<!-- ③ 중장기 -->
+<section class="tab" id="tab-long">
+  <div class="tab-intro">
+    <h2>③ 중장기 목표 (1–3년 / 3–10년)</h2>
+    <p>비전을 실현하는 굵직한 이정표입니다. 반드시 상위 가치 중 하나 이상과 연결하십시오. 연결되지 않는 목표는 '남의 목표'일 가능성이 큽니다.</p>
+  </div>
+  <div class="card">
+    <h3>①·②에서 작성한 나의 가치 자료 <span style="font-weight:300;font-size:.8rem;color:var(--muted)">(이 재료를 보면서 목표를 쓰십시오)</span></h3>
+    <div id="valueRefBox"></div>
+  </div>
+  <div class="card">
+    <h3>중장기 목표 추가</h3>
+    <label for="lgTitle">목표</label>
+    <input type="text" id="lgTitle" placeholder="예: AI×상담 교재 출간 및 강좌 체계 구축">
+    <div class="form-grid">
+      <div><label for="lgHorizon">기간</label>
+        <select id="lgHorizon"><option value="1-3년">1–3년</option><option value="3-10년">3–10년</option></select></div>
+      <div><label>연결 가치 (클릭하여 복수 선택)</label>
+        <div class="chip-row" id="lgValueChips"></div></div>
+    </div>
+    <label for="lgWhy">이 목표가 왜 중요한가 (가치와의 연결 논리)</label>
+    <details class="hint" open><summary>연결 논리 길라잡이</summary>
+      <div class="hint-body">
+        "이 목표를 이루면 [가치]가 어떻게 더 실현되는가?"에 답하십시오. 답이 막히면 그 목표는 가치가 아니라 불안·비교·관성에서 온 것일 수 있습니다.<br>
+        <span class="ex">예) AI×상담 교재 출간 → '기여'(상담자 교육의 공백을 메움) + '창조'(아직 없는 분야의 첫 책을 만듦)와 직결된다.</span>
+      </div>
+    </details>
+    <textarea id="lgWhy" rows="2" placeholder="이 목표를 이루면 ___ 가치가 ___ 방식으로 실현된다"></textarea>
+    <div style="margin-top:12px"><button class="btn" id="lgAddBtn" onclick="addLongGoal()">목표 추가</button></div>
+  </div>
+  <div class="card">
+    <h3>AI 목표 제안 <span style="font-weight:300;font-size:.8rem;color:var(--muted)">(작성한 가치·의미·장면을 근거로 초안을 제안합니다)</span></h3>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px">①·②를 충실히 쓸수록 제안의 질이 높아집니다. 제안은 출발점일 뿐 — 채택 후 반드시 자신의 언어로 다듬으십시오.</p>
+    <button class="btn" id="suggestBtn" onclick="suggestGoals()">가치 자료 기반으로 목표 제안 받기</button>
+    <div id="suggestBox" style="margin-top:12px"></div>
+  </div>
+  <div id="longList"></div>
+</section>
+
+<!-- ④ 단기 -->
+<section class="tab" id="tab-short">
+  <div class="tab-intro">
+    <h2>④ 단기 목표 (분기·월 단위, SMART)</h2>
+    <p>중장기 목표를 쪼갠 실행 단위입니다. 구체적이고(S) 측정 가능하며(M) 마감이 있는(T) 형태로, 실행의도(if-then)까지 적습니다.</p>
+  </div>
+  <div class="card">
+    <h3>단기 목표 추가</h3>
+    <label for="sgTitle">목표 (측정 가능한 결과로 서술)</label>
+    <input type="text" id="sgTitle" placeholder="예: 7월 말까지 교재 7장 초고 25,000자 완성">
+    <div class="form-grid">
+      <div><label for="sgParent">상위 중장기 목표</label><select id="sgParent" onchange="renderSgChainPreview()"></select></div>
+      <div><label for="sgDeadline">마감일</label><input type="date" id="sgDeadline"></div>
+    </div>
+    <div id="sgChainPreview"></div>
+    <label for="sgIfThen">실행의도 — 시작을 부르는 신호 (만약 ~라면, ~한다)</label>
+    <div class="ex-inline">'무엇을'은 아래 목표 카드의 과업 체크리스트에 쪼개 넣고, 여기에는 '언제 시작할지'의 방아쇠만 적습니다.</div>
+    <input type="text" id="sgIfThen" placeholder="예: 만약 아침 독서 25분이 끝나면, 곧바로 90분 집필 블록을 시작한다">
+    <div style="margin-top:12px"><button class="btn" id="sgAddBtn" onclick="addShortGoal()">목표 추가</button></div>
+  </div>
+  <div id="shortList"></div>
+  <p class="theory">근거: 목표설정이론(Locke & Latham, 2002) — 구체적·도전적 목표가 모호한 목표보다 수행을 유의하게 높임. 실행의도(Gollwitzer, 1999)는 목표–행동 간극을 줄이는 효과크기 d≈.65의 검증된 기법입니다.</p>
+</section>
+
+<!-- ⑤ 점검 -->
+<section class="tab" id="tab-review">
+  <div class="tab-intro">
+    <h2>⑤ 주간 점검</h2>
+    <p>매주 한 번, 진행을 기록합니다. 잘된 것 → 막힌 것 → 다음 주 한 가지 조정 순서로 짧게 적는 것으로 충분합니다.</p>
+  </div>
+  <div class="card">
+    <h3>이번 주 점검 기록</h3>
+    <div class="ritual">
+      <label><input type="checkbox" id="rit1"> 모든 단기 목표의 과업 체크리스트를 갱신했다</label>
+      <label><input type="checkbox" id="rit2"> 마감 임박(D-14) 목표를 확인하고 대응을 정했다</label>
+      <label><input type="checkbox" id="rit3"> 의미 사슬을 한 번 읽으며 '왜'를 되새겼다</label>
+      <label><input type="checkbox" id="rit4"> 다음 주 첫 과업을 정해 캘린더에 배치했다</label>
+    </div>
+    <label for="ckWins">잘된 것 / 가치대로 산 순간</label>
+    <textarea id="ckWins" rows="2" placeholder="예: 화·목 아침 집필 블록을 지켰다. 수요일 자전거 출근이 '건강' 가치대로 산 순간이었다"></textarea>
+    <label for="ckBlocks">막힌 것 / 장애물</label>
+    <textarea id="ckBlocks" rows="2" placeholder="예: 금요일 행정 업무가 끼어들어 집필이 밀렸다. 저녁엔 에너지가 남지 않았다"></textarea>
+    <label for="ckNext">다음 주 한 가지 조정</label>
+    <textarea id="ckNext" rows="2" placeholder="예: 집필 블록을 오후에서 오전 9시로 옮긴다 (하나만, 작게)"></textarea>
+    <div id="ckEditNote" class="snap" style="margin:4px 0 8px"></div>
+    <div style="margin-top:12px"><button class="btn" id="ckSaveBtn" onclick="addCheckin()">점검 저장</button></div>
+  </div>
+  <div class="card">
+    <h3>다음 주 배치 계획 <span style="font-weight:300;font-size:.8rem;color:var(--muted)">(미완료 과업을 요일에 배분)</span></h3>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px">요일을 정한 뒤 <b>계획 복사</b>를 눌러 Claude 채팅에 붙여넣으면, 기존 일정 충돌 확인과 캘린더 색상 체계 적용까지 마친 등록을 도와드립니다. AI 배분은 마감 우선·요일 균형 원칙의 초안일 뿐이니 검토 후 직접 조정하십시오.</p>
+    <div id="weekPlanBox"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)">
+      <button class="btn small ghost" id="aiDistBtn" onclick="aiDistribute()">AI 요일 배분 제안</button>
+      <button class="btn small" id="copyPlanBtn" onclick="copyPlan()">계획 복사</button>
+      <button class="btn small ghost" onclick="printWeekPlan()">계획표 인쇄</button>
+      <button class="btn small ghost" onclick="confirm2(this,'한 번 더 클릭하면 비웁니다',doResetWeekPlan)">새 주 시작</button>
+    </div>
+    <div class="snap" id="planMsg" style="margin-top:8px"></div>
+    <div id="distPaste"></div>
+  </div>
+  <div class="card">
+    <h3>점검 이력</h3>
+    <div class="checkin-log" id="checkinLog"></div>
+  </div>
+</section>
+
+</main>
+
+<footer style="text-align:center;padding:26px 16px 34px;border-top:1px solid var(--line);margin-top:36px;font-size:.78rem;color:var(--muted)">
+  모든 데이터는 사용자의 브라우저에만 저장됩니다 · 서버 전송 없음<br>© 2026 <span style="font-family:var(--font-head);font-weight:700;color:var(--ink)">2CPlab.</span> All rights reserved.
+</footer>
+
+<script>
+const PRESET_VALUES = [
+  {n:'성장',c:'자기지향'},{n:'자율',c:'자기지향'},{n:'창조',c:'자기지향'},{n:'지혜',c:'자기지향'},
+  {n:'기여',c:'자기초월'},{n:'배려',c:'자기초월'},{n:'정의',c:'자기초월'},{n:'영성',c:'자기초월'},
+  {n:'성취',c:'자기고양'},{n:'전문성',c:'자기고양'},{n:'영향력',c:'자기고양'},{n:'경제적 자립',c:'자기고양'},
+  {n:'안정',c:'보존'},{n:'건강',c:'보존'},{n:'성실',c:'보존'},{n:'전통',c:'보존'},
+  {n:'가족',c:'관계'},{n:'우정',c:'관계'},{n:'진정성',c:'관계'},{n:'즐거움',c:'경험'},{n:'심미',c:'경험'},{n:'모험',c:'경험'}
+];
+
+let S = {
+  selected: [],            // [{name, meaning}] 선택된 가치
+  top5: [],                // top5 가치 name 배열 (순서=순위)
+  vision: {statement:'',work:'',growth:'',relation:'',health:''},
+  visionByValue: {},       // {가치명: 실현 모습 텍스트}
+  domainValues: {work:[],growth:[],relation:[],health:[]}, // 영역별 연결 가치
+  weekPlan: {},            // {과업id: 요일}
+  longGoals: [],           // {id,title,horizon,values:[],why,progress}
+  shortGoals: [],          // {id,title,parentId,deadline,ifThen,progress}
+  checkins: []             // {date,wins,blocks,next}
+};
+const KEY='value_dashboard_v1';
+let saveTimer=null;
+// 환경 감지: Claude 아티팩트 안이면 window.storage, 밖이면 브라우저 localStorage 사용
+const IN_CLAUDE=(()=>{ try{ return !!(window.storage&&typeof window.storage.get==='function'); }catch(e){ return false; } })();
+async function storeGet(k){
+  if(IN_CLAUDE) return await window.storage.get(k);
+  const v=localStorage.getItem(k); return v==null?null:{value:v};
+}
+async function storeSet(k,v){
+  if(IN_CLAUDE) return await window.storage.set(k,v);
+  localStorage.setItem(k,v); return true;
+}
+let saveLockUntil=0;
+const IDLE_MSG=()=>IN_CLAUDE?'자동 저장 ✓':'자동 저장 ✓ (이 브라우저)';
+function setSaveState(t,holdMs){
+  const el=document.getElementById('saveState'); if(!el) return;
+  el.textContent=t;
+  el.title='이 표시는 자동 저장 상태등입니다(데이터 유무가 아님). 입력은 즉시 저장되며, PC 보관·백업은 📊 대시보드의 내보내기·백업을 이용하십시오.';
+  if(holdMs) saveLockUntil=Date.now()+holdMs;
+}
+function setIdleState(){ if(Date.now()<saveLockUntil) return; setSaveState(IDLE_MSG()); }
+function applyTheme(){
+  const t=(S.theme==='hanji')?'hanji':'modern'; // 기본: 모던 (navy 등 과거 값도 모던으로)
+  document.documentElement.dataset.theme=t;
+  const b=document.getElementById('themeBtn');
+  if(b) b.textContent=(t==='modern')?'테마 · 한지':'테마 · 모던';
+}
+function toggleTheme(){
+  S.theme=(S.theme==='hanji')?'modern':'hanji';
+  applyTheme(); persist();
+}
+async function load(){
+  try{
+    const r=await storeGet(KEY);
+    if(r&&r.value){S={...S,...JSON.parse(r.value)};}
+    setSaveState(IDLE_MSG());
+  }catch(e){ setSaveState('새 대시보드 — 입력하면 자동 저장됩니다'); }
+  applyTheme();
+  renderAll();
+}
+function persist(){
+  if(Date.now()>=saveLockUntil) setSaveState('저장 중…');
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    try{ await storeSet(KEY, JSON.stringify(S)); setIdleState(); }
+    catch(e){ setSaveState('저장 실패 — 다시 시도하십시오',3000); }
+  },400);
+}
+function confirm2(btn,msg,fn){
+  if(btn.dataset.arm==='1'){ btn.dataset.arm=''; btn.textContent=btn.dataset.orig; fn(); return; }
+  btn.dataset.arm='1'; btn.dataset.orig=btn.textContent; btn.textContent=msg;
+  setTimeout(()=>{ if(btn.dataset.arm==='1'){ btn.dataset.arm=''; btn.textContent=btn.dataset.orig; } },4000);
+}
+function copyText(txt,btn,okMsg){
+  const orig=btn?btn.textContent:'';
+  const done=()=>{ if(btn){ btn.textContent=okMsg; setTimeout(()=>{btn.textContent=orig;},3000); } };
+  const fb=()=>{ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand('copy');done();}catch(e){} ta.remove(); };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fb);
+  else fb();
+}
+
+/* 개인 AI 키 (배포 모드 전용 · 이 기기 브라우저에만 저장, 백업에 미포함) */
+function getAIConf(){
+  try{ return {provider:localStorage.getItem('vd_ai_provider')||'gemini', key:(localStorage.getItem('vd_ai_key')||'').trim()}; }
+  catch(e){ return {provider:'gemini',key:''}; }
+}
+function saveAIKey(){
+  const prov=document.getElementById('aiProv').value, k=document.getElementById('aiKey').value.trim();
+  try{ localStorage.setItem('vd_ai_provider',prov); localStorage.setItem('vd_ai_key',k); }catch(e){}
+  setSaveState(k?'AI 키가 이 기기 브라우저에만 저장되었습니다 ✓':'AI 키가 삭제되었습니다',4000);
+  renderAll();
+}
+function aiKeyPanel(){
+  const c=getAIConf();
+  return `<div style="border:1px dashed var(--line);border-radius:8px;padding:12px;margin-top:8px;background:#fff">
+    <div style="font-size:.84rem;font-weight:500;margin-bottom:4px">대시보드 안에서 바로 AI를 쓰기 — 내 AI 키 연결</div>
+    <div class="snap" style="margin-bottom:8px">키는 이 기기의 브라우저에만 저장되며 어디로도 전송·백업되지 않습니다. Google Gemini는 무료 할당량으로 충분히 사용 가능합니다.</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <select id="aiProv" style="width:150px;flex:none">
+        <option value="gemini" ${c.provider==='gemini'?'selected':''}>Google Gemini (무료)</option>
+        <option value="anthropic" ${c.provider==='anthropic'?'selected':''}>Anthropic Claude</option>
+      </select>
+      <input type="password" id="aiKey" value="${esc(c.key)}" placeholder="API 키 붙여넣기" style="flex:1;min-width:170px">
+      <button class="btn small" type="button" onclick="saveAIKey()">키 저장</button>
+    </div>
+    <div class="snap" style="margin-top:6px">키 발급: Gemini는 aistudio.google.com → Get API key (무료) · Claude는 console.anthropic.com</div>
+  </div>`;
+}
+async function aiCall(prompt,maxTokens){
+  if(IN_CLAUDE){
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:maxTokens||1000,messages:[{role:'user',content:prompt}]})});
+    const d=await res.json();
+    return (d.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
+  }
+  const {key,provider}=getAIConf();
+  if(!key) return null;
+  if(provider==='anthropic'){
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-3-5-haiku-latest',max_tokens:maxTokens||1000,messages:[{role:'user',content:prompt}]})});
+    const d=await res.json();
+    if(d.error) throw new Error(d.error.message||'API 오류');
+    return (d.content||[]).map(c=>c.text||'').join('');
+  }
+  // Google Gemini
+  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(key),{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+  const d=await res.json();
+  if(d.error) throw new Error(d.error.message||'API 오류');
+  return d.candidates&&d.candidates[0]&&d.candidates[0].content.parts.map(x=>x.text||'').join('')||'';
+}
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function esc(s){ return (s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* 탭 */
+const TAB_FLOW=[
+  {id:'map',label:'🗺 연결 지도'},
+  {id:'dash',label:'📊 대시보드'},
+  {id:'values',label:'① 가치 명료화'},
+  {id:'vision',label:'② 자기실현 비전'},
+  {id:'long',label:'③ 중장기 목표'},
+  {id:'short',label:'④ 단기 목표'},
+  {id:'review',label:'⑤ 주간 점검'}
+];
+function goTab(name){
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));
+  document.querySelectorAll('section.tab').forEach(x=>x.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  renderAll();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function tlink(id){
+  const t=TAB_FLOW.find(x=>x.id===id);
+  return `<a class="golink" onclick="goTab('${id}')">${t?t.label:id}</a>`;
+}
+document.querySelectorAll('nav button').forEach(b=>{
+  b.addEventListener('click',()=>goTab(b.dataset.tab));
+});
+function buildStepNavs(){
+  TAB_FLOW.forEach((t,i)=>{
+    const sec=document.getElementById('tab-'+t.id);
+    const nav=document.createElement('div'); nav.className='step-nav';
+    const prev=TAB_FLOW[i-1], next=TAB_FLOW[i+1];
+    if(prev){
+      const b=document.createElement('button'); b.className='btn ghost';
+      b.textContent='← '+prev.label; b.onclick=()=>goTab(prev.id); nav.appendChild(b);
+    }
+    nav.insertAdjacentHTML('beforeend','<span class="spacer"></span>');
+    if(next){
+      const b=document.createElement('button'); b.className='btn next';
+      b.textContent=next.label+' →'; b.onclick=()=>goTab(next.id); nav.appendChild(b);
+    } else {
+      const b=document.createElement('button'); b.className='btn next';
+      b.textContent='🗺 연결 지도에서 전체 확인 →'; b.onclick=()=>goTab('map'); nav.appendChild(b);
+    }
+    sec.appendChild(nav);
+  });
+}
+buildStepNavs();
+
+/* ① 가치 */
+function renderValueGrid(){
+  const g=document.getElementById('valueGrid'); g.innerHTML='';
+  const all=[...PRESET_VALUES];
+  S.selected.forEach(v=>{ if(!all.find(p=>p.n===v.name)) all.push({n:v.name,c:'직접 추가'}); });
+  all.forEach(v=>{
+    const sel=S.selected.some(x=>x.name===v.n);
+    const d=document.createElement('div');
+    d.className='vcard'+(sel?' selected':''); d.setAttribute('role','button'); d.tabIndex=0;
+    d.innerHTML=esc(v.n)+'<span class="cat">'+esc(v.c)+'</span>';
+    const toggle=()=>{
+      if(sel){ S.selected=S.selected.filter(x=>x.name!==v.n); S.top5=S.top5.filter(n=>n!==v.n); }
+      else S.selected.push({name:v.n,meaning:''});
+      persist(); renderAll();
+    };
+    d.onclick=toggle; d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}};
+    g.appendChild(d);
+  });
+}
+function addCustomValue(){
+  const i=document.getElementById('customValue'); const n=i.value.trim();
+  if(!n) return;
+  if(!S.selected.some(x=>x.name===n)) S.selected.push({name:n,meaning:''});
+  i.value=''; persist(); renderAll();
+}
+function renderTopValues(){
+  const box=document.getElementById('topValues'); box.innerHTML='';
+  // top5에 없는 선택가치는 뒤에 후보로
+  const ordered=[...S.top5.filter(n=>S.selected.some(s=>s.name===n)),
+                 ...S.selected.map(s=>s.name).filter(n=>!S.top5.includes(n))];
+  S.top5=ordered.slice(0,5);
+  if(!ordered.length){ box.innerHTML='<div class="empty">먼저 위에서 가치를 선택하십시오.</div>'; return; }
+  ordered.forEach((name,idx)=>{
+    const v=S.selected.find(s=>s.name===name);
+    const inTop=idx<5;
+    const item=document.createElement('div'); item.className='tv-item';
+    if(!inTop) item.style.opacity='.45';
+    item.innerHTML=`<div class="tv-body">
+      <div class="tv-name">${esc(name)}${inTop?'':' <span style="font-size:.7rem;color:var(--muted)">(후보)</span>'}</div>
+      <textarea placeholder="이 가치가 왜 중요한가, 무너지면 무엇을 잃는가 — 미래의 모습은 ② 탭에서 따로 씁니다">${esc(v.meaning)}</textarea>
+    </div>
+    <div class="tv-ctrl">
+      <button class="btn small ghost" aria-label="위로">▲</button>
+      <button class="btn small ghost" aria-label="아래로">▼</button>
+    </div>`;
+    item.querySelector('textarea').onchange=e=>{v.meaning=e.target.value;persist();};
+    const [up,down]=item.querySelectorAll('.tv-ctrl button');
+    up.onclick=()=>{ if(idx>0){ const a=[...ordered]; [a[idx-1],a[idx]]=[a[idx],a[idx-1]]; S.top5=a.slice(0,5); reorderSelected(a); persist(); renderAll(); } };
+    down.onclick=()=>{ if(idx<ordered.length-1){ const a=[...ordered]; [a[idx+1],a[idx]]=[a[idx],a[idx+1]]; S.top5=a.slice(0,5); reorderSelected(a); persist(); renderAll(); } };
+    box.appendChild(item);
+  });
+}
+function reorderSelected(order){
+  S.selected.sort((a,b)=>order.indexOf(a.name)-order.indexOf(b.name));
+}
+
+/* ② 비전 */
+function renderVision(){
+  const vb=document.getElementById('valueVisionBox'); vb.innerHTML='';
+  if(!S.top5.length){
+    vb.innerHTML='<div class="empty">'+tlink('values')+' 탭에서 핵심 가치를 먼저 정하면 여기에 나타납니다.</div>';
+  } else {
+    S.top5.forEach(name=>{
+      const v=S.selected.find(s=>s.name===name)||{meaning:''};
+      const d=document.createElement('div'); d.className='tv-item';
+      d.innerHTML=`<div class="tv-body">
+        <div class="tv-name">${esc(name)}</div>
+        ${v.meaning?'<div style="font-size:.78rem;color:var(--muted);margin-top:2px">의미: '+esc(v.meaning)+'</div>':''}
+        <textarea placeholder="이 가치가 실현된 5–10년 후의 한 장면 (행동·상태로 구체적으로)">${esc(S.visionByValue[name]||'')}</textarea>
+      </div>`;
+      d.querySelector('textarea').onchange=e=>{S.visionByValue[name]=e.target.value;persist();renderDash();};
+      vb.appendChild(d);
+    });
+  }
+  document.getElementById('visionStatement').value=S.vision.statement;
+  document.getElementById('vWork').value=S.vision.work;
+  document.getElementById('vGrowth').value=S.vision.growth;
+  document.getElementById('vRelation').value=S.vision.relation;
+  document.getElementById('vHealth').value=S.vision.health;
+  ['visionStatement','vWork','vGrowth','vRelation','vHealth'].forEach(id=>{
+    document.getElementById(id).onchange=()=>saveVision(false);
+  });
+  renderDomainChips(); renderMatrix();
+}
+const DOMAIN_LABEL={work:'일·기여',growth:'배움·성장',relation:'관계·연결',health:'건강·일상'};
+function renderDomainChips(){
+  if(!S.domainValues) S.domainValues={work:[],growth:[],relation:[],health:[]};
+  document.querySelectorAll('.chip-row[data-domain]').forEach(row=>{
+    const dom=row.dataset.domain;
+    row.querySelectorAll('.chip').forEach(c=>c.remove());
+    if(!S.top5.length){
+      if(!row.querySelector('.none')){const s=document.createElement('span');s.className='lbl none';s.innerHTML='('+tlink('values')+' 탭에서 가치를 먼저 정하십시오)';row.appendChild(s);}
+      return;
+    }
+    row.querySelectorAll('.none').forEach(n=>n.remove());
+    S.top5.forEach(name=>{
+      const on=S.domainValues[dom].includes(name);
+      const b=document.createElement('button');
+      b.type='button'; b.className='chip'+(on?' on':''); b.textContent=name;
+      b.setAttribute('aria-pressed',on);
+      b.onclick=()=>{
+        if(on) S.domainValues[dom]=S.domainValues[dom].filter(n=>n!==name);
+        else S.domainValues[dom].push(name);
+        persist(); renderDomainChips(); renderMatrix(); renderDash();
+      };
+      row.appendChild(b);
+    });
+  });
+}
+function renderMatrix(){
+  const box=document.getElementById('valueDomainMatrix'); if(!box) return;
+  if(!S.top5.length){ box.innerHTML='<div class="empty">'+tlink('values')+' 탭에서 핵심 가치를 정하면 연결 지도가 그려집니다.</div>'; return; }
+  const doms=['work','growth','relation','health'];
+  let html='<table class="matrix"><tr><th>가치 ＼ 영역</th>'+doms.map(d=>'<th>'+DOMAIN_LABEL[d]+'</th>').join('')+'<th>점검</th></tr>';
+  S.top5.forEach(v=>{
+    const hits=doms.filter(d=>S.domainValues[d].includes(v));
+    html+='<tr><td>'+esc(v)+'</td>'+doms.map(d=>'<td>'+(S.domainValues[d].includes(v)?'<span class="dot">●</span>':'')+'</td>').join('');
+    html+='<td>'+(hits.length?'<span class="ok">'+hits.length+'개 영역 ✓</span>':'<span class="warn">⚠ 미연결</span>')+'</td></tr>';
+  });
+  // 영역 쪽 점검: 연결 가치가 없는 영역
+  const emptyDoms=doms.filter(d=>!S.domainValues[d].length);
+  html+='</table>';
+  if(emptyDoms.length) html+='<p style="font-size:.78rem;color:var(--vermilion);margin-top:8px">⚠ 가치가 연결되지 않은 영역: '+emptyDoms.map(d=>DOMAIN_LABEL[d]).join(', ')+' — 해당 영역의 비전이 가치에서 출발했는지 점검하십시오.</p>';
+  if(!emptyDoms.length&&S.top5.every(v=>doms.some(d=>S.domainValues[d].includes(v)))) html+='<p style="font-size:.78rem;color:var(--sage);margin-top:8px">✓ 모든 가치와 영역이 연결되어 있습니다 — 비전의 정렬 상태가 양호합니다.</p>';
+  box.innerHTML=html;
+}
+function saveVision(showFeedback){
+  S.vision={
+    statement:document.getElementById('visionStatement').value,
+    work:document.getElementById('vWork').value,
+    growth:document.getElementById('vGrowth').value,
+    relation:document.getElementById('vRelation').value,
+    health:document.getElementById('vHealth').value
+  };
+  persist();
+  if(showFeedback){
+    const b=document.getElementById('visionSaveBtn');
+    if(b){ b.textContent='저장됨 ✓'; setTimeout(()=>b.textContent='비전 저장',2000); }
+  }
+}
+
+/* ③ 중장기 */
+let lgSelected=[];
+function renderLongForm(){
+  const ref=document.getElementById('valueRefBox');
+  if(!S.top5.length){ ref.innerHTML='<div class="empty">'+tlink('values')+' 탭에서 핵심 가치를 먼저 정하십시오.</div>'; }
+  else{
+    ref.innerHTML='';
+    S.top5.forEach(n=>{
+      const v=S.selected.find(s=>s.name===n)||{};
+      const scene=(S.visionByValue&&S.visionByValue[n])||'';
+      const d=document.createElement('div'); d.className='tv-item';
+      d.innerHTML=`<div class="tv-body"><div class="tv-name">${esc(n)}</div>
+        <div style="font-size:.82rem;color:var(--muted);margin-top:3px">${v.meaning?'의미 · '+esc(v.meaning):'<span style="color:var(--vermilion)">의미 미작성 → </span>'+tlink('values')}</div>
+        <div style="font-size:.82rem;color:var(--muted);margin-top:3px">${scene?'장면 · '+esc(scene):'<span style="color:var(--vermilion)">실현 장면 미작성 → </span>'+tlink('vision')}</div>
+      </div>`;
+      ref.appendChild(d);
+    });
+  }
+  lgSelected=lgSelected.filter(n=>S.top5.includes(n));
+  const row=document.getElementById('lgValueChips'); row.innerHTML='';
+  if(!S.top5.length){ row.innerHTML='<span class="lbl">('+tlink('values')+' 탭에서 가치를 먼저 정하십시오)</span>'; return; }
+  S.top5.forEach(n=>{
+    const on=lgSelected.includes(n);
+    const b=document.createElement('button'); b.type='button';
+    b.className='chip'+(on?' on':''); b.textContent=n; b.setAttribute('aria-pressed',on);
+    b.onclick=()=>{ lgSelected=on?lgSelected.filter(x=>x!==n):[...lgSelected,n]; renderLongForm(); };
+    row.appendChild(b);
+  });
+}
+function buildSuggestPrompt(){
+  const material=S.top5.map(n=>{const v=S.selected.find(s=>s.name===n)||{};return {가치:n,의미:v.meaning||'',실현장면:(S.visionByValue&&S.visionByValue[n])||''};});
+  return '당신은 가치 기반 목표 수립을 돕는 코치다. 아래는 한 사람이 직접 작성한 핵심 가치 자료다.\n\n'
+    +JSON.stringify(material,null,1)
+    +'\n통합 비전: '+(S.vision.statement||'(미작성)')
+    +'\n기존 중장기 목표: '+(S.longGoals.map(g=>g.title).join(' / ')||'(없음)')
+    +'\n\n이 자료에 근거해, 기존 목표와 겹치지 않는 중장기 목표 4개를 제안하라. 각 목표는 반드시 위 가치 중 1개 이상과 연결되고, 측정 가능한 결과 중심으로 쓰며, 실현장면을 향해 가는 디딤돌이어야 한다.'
+    +'\n반드시 아래 형식의 JSON 배열만 출력하라. 다른 텍스트나 마크다운 백틱을 절대 포함하지 마라.'
+    +'\n[{"title":"목표 문장","horizon":"1-3년 또는 3-10년","values":["연결가치명"],"why":"가치 연결 논리 한 문장"}]';
+}
+function renderSuggestions(list,container){
+  container.innerHTML='';
+  list.forEach(s=>{
+    const d=document.createElement('div'); d.className='goal';
+    d.innerHTML=`<div class="goal-head"><div><div class="goal-title">${esc(s.title)}</div>
+      <span class="badge horizon">${esc(s.horizon)}</span>${(s.values||[]).map(v=>'<span class="badge value">'+esc(v)+'</span>').join('')}</div>
+      <button class="btn small">＋ 채택</button></div>
+      <div class="meta">${esc(s.why||'')}</div>`;
+    d.querySelector('button').onclick=ev=>{
+      S.longGoals.push({id:uid(),title:s.title,horizon:(String(s.horizon).includes('3-10')?'3-10년':'1-3년'),
+        values:(s.values||[]).filter(v=>S.top5.includes(v)),why:s.why||'',progress:0});
+      ev.target.textContent='채택됨 ✓'; ev.target.disabled=true;
+      persist(); renderLongList(); renderShortForm(); renderDash();
+    };
+    container.appendChild(d);
+  });
+}
+function parseAIJSON(text){
+  const s=String(text).replace(/```json|```/g,'');
+  const m=s.match(/\[[\s\S]*\]/);
+  return JSON.parse((m?m[0]:s).trim());
+}
+async function suggestGoals(){
+  const btn=document.getElementById('suggestBtn'), box=document.getElementById('suggestBox');
+  if(!S.top5.length){ box.innerHTML='<div class="empty">'+tlink('values')+' · '+tlink('vision')+' 탭을 먼저 작성하십시오. 재료 없이는 제안할 수 없습니다.</div>'; return; }
+  if(!IN_CLAUDE&&!getAIConf().key){
+    box.innerHTML=aiKeyPanel()
+      +`<div class="snap" style="margin:12px 0 6px">또는 키 없이 — 프롬프트 복사 방식:</div>
+        <button class="btn small ghost" type="button" onclick="suggestCopyFlow(this)">제안 프롬프트 복사</button>
+        <div id="suggestPasteWrap" style="margin-top:8px"></div>`;
+    return;
+  }
+  btn.disabled=true; btn.textContent='제안 생성 중… (10~20초)';
+  try{
+    const text=await aiCall(buildSuggestPrompt(),1000);
+    renderSuggestions(parseAIJSON(text),box);
+  }catch(e){
+    box.innerHTML='<div class="empty">제안 생성 실패 — 키와 네트워크를 확인하십시오.'+(e&&e.message?' ('+esc(e.message)+')':'')+'</div>';
+  }
+  btn.disabled=false; btn.textContent='가치 자료 기반으로 목표 제안 받기';
+}
+function suggestCopyFlow(btn){
+  copyText(buildSuggestPrompt(),btn,'복사됨 ✓');
+  document.getElementById('suggestPasteWrap').innerHTML=
+    `<p class="snap" style="margin-bottom:6px">① 복사된 프롬프트를 평소 쓰는 AI 채팅에 붙여넣고 → ② 받은 응답을 아래에 붙여넣은 뒤 → ③ 응답 적용.</p>
+    <textarea id="suggestPaste" rows="4" placeholder='AI가 출력한 JSON 응답을 여기에 붙여넣으십시오'></textarea>
+    <div style="margin-top:8px"><button class="btn small" type="button" onclick="applySuggestPaste()">응답 적용</button></div>
+    <div id="suggestCards" style="margin-top:10px"></div>`;
+}
+function applySuggestPaste(){
+  const ta=document.getElementById('suggestPaste'), cards=document.getElementById('suggestCards');
+  try{
+    const list=parseAIJSON(ta.value);
+    if(!Array.isArray(list)||!list.length) throw new Error('empty');
+    renderSuggestions(list,cards);
+  }catch(e){ cards.innerHTML='<div class="empty">응답 해석 실패 — AI 출력에서 [ ]로 둘러싸인 JSON 부분만 붙여넣으십시오.</div>'; }
+}
+function addLongGoal(){
+  const btn=document.getElementById('lgAddBtn');
+  const flash=t=>{ if(btn){ btn.textContent=t; setTimeout(()=>{const b=document.getElementById('lgAddBtn'); if(b) b.textContent='목표 추가';},2200); } };
+  const t=document.getElementById('lgTitle').value.trim();
+  if(!t){ flash('맨 위 "목표" 칸에 목표 문장을 먼저 입력하십시오'); return; }
+  S.longGoals.push({id:uid(),title:t,horizon:document.getElementById('lgHorizon').value,
+    values:[...lgSelected],why:document.getElementById('lgWhy').value.trim(),progress:0});
+  document.getElementById('lgTitle').value=''; document.getElementById('lgWhy').value=''; lgSelected=[];
+  persist(); renderAll();
+  const nb=document.getElementById('lgAddBtn');
+  if(nb){ nb.textContent='추가됨 ✓ — 아래 목록에서 확인'; setTimeout(()=>{const b=document.getElementById('lgAddBtn'); if(b) b.textContent='목표 추가';},2200); }
+}
+function renderLongList(){
+  const box=document.getElementById('longList'); box.innerHTML='';
+  if(!S.longGoals.length){ box.innerHTML='<div class="empty">아직 중장기 목표가 없습니다.</div>'; return; }
+  S.longGoals.forEach(g=>{
+    const kids=S.shortGoals.filter(s=>s.parentId===g.id);
+    const kdone=kids.filter(s=>s.progress>=100).length;
+    const kidsInfo=kids.length
+      ? `연결 단기 목표 ${kdone}/${kids.length} 완료 (${Math.round(kdone/kids.length*100)}%) · 아래 슬라이더는 전체 여정 기준으로 직접 설정`
+      : '아직 단기 목표로 분해되지 않음 — '+tlink('short')+' 탭에서 분해하십시오';
+    const d=document.createElement('div'); d.className='goal';
+    d.innerHTML=`<div class="goal-head"><div>
+        <div class="goal-title">${esc(g.title)}</div>
+        <span class="badge horizon">${esc(g.horizon)}</span>
+        ${g.values.map(v=>'<span class="badge value">'+esc(v)+'</span>').join('')}
+      </div>
+      <button class="btn small danger">삭제</button></div>
+      ${g.why?'<div class="meta">'+esc(g.why)+'</div>':''}
+      <div class="meta" style="color:${kids.length?'var(--sage)':'var(--vermilion)'}">${kidsInfo}</div>
+      <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:${g.progress}%"></div></div>
+      <div class="progress-row"><input type="range" min="0" max="100" value="${g.progress}" aria-label="진행률"><span class="pct">${g.progress}%</span></div></div>`;
+    d.querySelector('.danger').onclick=ev=>confirm2(ev.target,'한 번 더 클릭 시 삭제',()=>{ S.longGoals=S.longGoals.filter(x=>x.id!==g.id); S.shortGoals=S.shortGoals.filter(x=>x.parentId!==g.id); persist(); renderAll(); });
+    const r=d.querySelector('input[type=range]');
+    r.oninput=e=>{ g.progress=+e.target.value; d.querySelector('.progress-fill').style.width=g.progress+'%'; d.querySelector('.pct').textContent=g.progress+'%'; };
+    r.onchange=()=>persist();
+    box.appendChild(d);
+  });
+}
+
+/* ④ 단기 */
+function renderShortForm(){
+  const sel=document.getElementById('sgParent'); sel.innerHTML='';
+  S.longGoals.forEach(g=>{ const o=document.createElement('option'); o.value=g.id; o.textContent=g.title; sel.appendChild(o); });
+  if(!S.longGoals.length){ const o=document.createElement('option'); o.textContent='(먼저 중장기 목표를 추가하십시오)'; o.value=''; sel.appendChild(o); }
+  renderSgChainPreview();
+}
+function renderSgChainPreview(){
+  const box=document.getElementById('sgChainPreview'); if(!box) return;
+  const parent=S.longGoals.find(g=>g.id===document.getElementById('sgParent').value);
+  box.innerHTML = parent
+    ? '<details class="chain" open><summary>이 목표가 놓일 의미 사슬</summary>'+chainHTML(parent,'(지금 작성하는 목표)')+'</details>'
+    : '';
+}
+function addShortGoal(){
+  const btn=document.getElementById('sgAddBtn');
+  const flash=t=>{ if(btn){ btn.textContent=t; setTimeout(()=>{const b=document.getElementById('sgAddBtn'); if(b) b.textContent='목표 추가';},2200); } };
+  const t=document.getElementById('sgTitle').value.trim();
+  if(!t){ flash('맨 위 "목표" 칸에 목표 문장을 먼저 입력하십시오'); return; }
+  const p=document.getElementById('sgParent').value;
+  if(!p){ flash('③ 탭에서 중장기 목표를 먼저 추가하십시오'); return; }
+  S.shortGoals.push({id:uid(),title:t,parentId:p,
+    deadline:document.getElementById('sgDeadline').value,
+    ifThen:document.getElementById('sgIfThen').value.trim(),progress:0});
+  document.getElementById('sgTitle').value=''; document.getElementById('sgIfThen').value=''; document.getElementById('sgDeadline').value='';
+  persist(); renderAll();
+  const nb=document.getElementById('sgAddBtn');
+  if(nb){ nb.textContent='추가됨 ✓ — 아래 목록에서 확인'; setTimeout(()=>{const b=document.getElementById('sgAddBtn'); if(b) b.textContent='목표 추가';},2200); }
+}
+function chainHTML(parent,goalTitle){
+  if(!parent) return '';
+  let h='<div class="chain-body">';
+  const vals=parent.values||[];
+  if(vals.length){
+    vals.forEach(v=>{
+      const sv=S.selected.find(s=>s.name===v)||{};
+      const scene=(S.visionByValue&&S.visionByValue[v])||'';
+      h+='<div><span class="arrow">◈</span> <b>'+esc(v)+'</b>'+(sv.meaning?' — '+esc(sv.meaning):'')+'</div>';
+      if(scene) h+='<div style="padding-left:18px">향하는 장면 · '+esc(scene)+'</div>';
+    });
+  } else {
+    h+='<div style="color:var(--vermilion)">⚠ 상위 목표가 가치와 연결되어 있지 않습니다 — '+tlink('long')+' 탭에서 점검하십시오</div>';
+  }
+  h+='<div><span class="arrow">↓</span> 그래서 <b>'+esc(parent.title)+'</b>'+(parent.why?' — '+esc(parent.why):'')+'</div>';
+  h+='<div><span class="arrow">↓</span> 그래서 지금 <span class="now">'+esc(goalTitle)+'</span></div>';
+  return h+'</div>';
+}
+function taskProgress(g){
+  if(!g.tasks||!g.tasks.length) return null;
+  return Math.round(g.tasks.filter(t=>t.done).length/g.tasks.length*100);
+}
+function makeShortGoalCard(g,today,parent){
+  if(!g.tasks) g.tasks=[];
+  const auto=taskProgress(g); if(auto!==null) g.progress=auto;
+  let dueBadge='';
+  if(g.deadline){
+    const dd=Math.ceil((new Date(g.deadline)-today)/86400000);
+    dueBadge=`<span class="badge ${dd<=7?'due':''}">${g.deadline}${dd>=0?' · D-'+dd:' · 기한 경과'}</span>`;
+  }
+  const doneCnt=g.tasks.filter(t=>t.done).length;
+  let paceLine='';
+  if(g.deadline){
+    const ddn=Math.ceil((new Date(g.deadline)-today)/86400000);
+    const open=g.tasks.filter(t=>!t.done).length;
+    if(ddn>0&&open>0){
+      const pace=open/ddn;
+      paceLine=`<div class="snap" style="margin-top:6px${pace>1.5?';color:var(--vermilion)':''}">페이스: 남은 과업 ${open}개 ÷ ${ddn}일 = 하루 약 ${pace.toFixed(1)}개${pace>1.5?' — 빠듯합니다. 과업을 더 쪼개거나 마감 조정을 검토하십시오':''}</div>`;
+    } else if(ddn<=0&&g.progress<100){
+      paceLine='<div class="snap" style="margin-top:6px;color:var(--vermilion)">기한 경과 — 마감 재설정이 필요합니다</div>';
+    }
+  }
+  const d=document.createElement('div'); d.className='goal';
+  d.innerHTML=`<div class="goal-head"><div>
+      <div class="goal-title">${esc(g.title)}</div>${dueBadge}
+    </div><button class="btn small danger">삭제</button></div>
+    ${g.ifThen?'<div class="meta">⟶ '+esc(g.ifThen)+'</div>':''}
+    ${parent?'<details class="chain"><summary>왜 하는가 — 의미 사슬</summary>'+chainHTML(parent,g.title)+'</details>':''}
+    <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:${g.progress}%"></div></div>
+    ${auto===null
+      ? `<div class="progress-row"><input type="range" min="0" max="100" value="${g.progress}" aria-label="진행률"><span class="pct">${g.progress}%</span></div>`
+      : `<div class="progress-row"><span class="auto-note">과업 ${doneCnt}/${g.tasks.length} 완료 — 진행률 자동 계산${g.progress>=100?' · 목표 달성 ✓':''}</span><span class="pct">${g.progress}%</span></div>`}
+    </div>
+    ${paceLine}
+    <div class="task-list"></div>
+    <div class="task-add"><input type="text" placeholder="이 목표를 이루는 과업 추가 — 예: 7장 3절 초고 3,000자"><button class="btn small" type="button">추가</button></div>`;
+  d.querySelector('.danger').onclick=ev=>confirm2(ev.target,'한 번 더 클릭 시 삭제',()=>{ S.shortGoals=S.shortGoals.filter(x=>x.id!==g.id); persist(); renderAll(); });
+  const tl=d.querySelector('.task-list');
+  g.tasks.forEach(t=>{
+    const row=document.createElement('div'); row.className='task'+(t.done?' done':'');
+    row.innerHTML=`<input type="checkbox" ${t.done?'checked':''} aria-label="완료"><span>${esc(t.text)}</span><button class="del" type="button" aria-label="과업 삭제">✕</button>`;
+    row.querySelector('input').onchange=e=>{ t.done=e.target.checked; persist(); renderShortList(); renderLongList(); renderDash(); };
+    row.querySelector('.del').onclick=()=>{ g.tasks=g.tasks.filter(x=>x!==t); persist(); renderShortList(); renderLongList(); renderDash(); };
+    tl.appendChild(row);
+  });
+  const ai=d.querySelector('.task-add input'), ab=d.querySelector('.task-add button');
+  const addT=()=>{ const v=ai.value.trim(); if(!v) return; g.tasks.push({id:uid(),text:v,done:false}); persist(); renderShortList(); renderLongList(); renderDash(); };
+  ab.onclick=addT; ai.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();addT();} };
+  const r=d.querySelector('input[type=range]');
+  if(r){
+    r.oninput=e=>{ g.progress=+e.target.value; d.querySelector('.progress-fill').style.width=g.progress+'%'; d.querySelector('.pct').textContent=g.progress+'%'; };
+    r.onchange=()=>{ persist(); renderDash(); };
+  }
+  return d;
+}
+function renderShortList(){
+  const box=document.getElementById('shortList'); box.innerHTML='';
+  if(!S.longGoals.length){ box.innerHTML='<div class="empty">'+tlink('long')+' 탭에서 중장기 목표를 먼저 수립하십시오.</div>'; return; }
+  const today=new Date(); today.setHours(0,0,0,0);
+  S.longGoals.forEach(parent=>{
+    const kids=S.shortGoals.filter(g=>g.parentId===parent.id)
+      .sort((a,b)=>(a.deadline||'9999')<(b.deadline||'9999')?-1:1);
+    const done=kids.filter(k=>k.progress>=100).length;
+    const grp=document.createElement('div'); grp.className='sg-group';
+    grp.innerHTML=`<div class="sg-group-head">
+      <span class="t">${esc(parent.title)}</span>
+      <span class="badge horizon">${esc(parent.horizon)}</span>
+      ${parent.values.map(v=>'<span class="badge value">'+esc(v)+'</span>').join('')}
+      <span class="cnt">단기 목표 ${done}/${kids.length} 완료</span>
+    </div>`;
+    if(!kids.length){
+      grp.insertAdjacentHTML('beforeend','<div class="sg-empty">⚠ 아직 단기 목표로 분해되지 않았습니다 — 첫 분기·월 단위 디딤돌을 위 양식에서 추가하십시오.</div>');
+    } else {
+      kids.forEach(g=>grp.appendChild(makeShortGoalCard(g,today,parent)));
+    }
+    box.appendChild(grp);
+  });
+  // 부모가 삭제된 고아 목표 방어
+  const orphans=S.shortGoals.filter(g=>!S.longGoals.some(p=>p.id===g.parentId));
+  if(orphans.length){
+    const grp=document.createElement('div'); grp.className='sg-group';
+    grp.innerHTML='<div class="sg-group-head" style="border-left-color:var(--vermilion)"><span class="t">연결이 끊긴 목표</span><span class="cnt">상위 목표가 삭제됨</span></div>';
+    orphans.forEach(g=>grp.appendChild(makeShortGoalCard(g,today,null)));
+    box.appendChild(grp);
+  }
+}
+
+/* ⑤ 점검 */
+const RITUALS=['과업 갱신','마감 확인','의미 사슬 읽기','다음 주 과업 캘린더 배치'];
+let editingCheckin=null;
+function editCheckin(i){
+  const c=S.checkins[i]; if(!c) return;
+  document.getElementById('ckWins').value=c.wins||'';
+  document.getElementById('ckBlocks').value=c.blocks||'';
+  document.getElementById('ckNext').value=c.next||'';
+  ['rit1','rit2','rit3','rit4'].forEach((id,k)=>{ document.getElementById(id).checked=!!(c.ritual&&c.ritual[k]); });
+  editingCheckin=i;
+  document.getElementById('ckSaveBtn').textContent='수정 저장';
+  document.getElementById('ckEditNote').innerHTML='✎ <b>'+c.date+'</b> 기록을 수정 중입니다 — <a class="golink" onclick="cancelCheckinEdit()">수정 취소</a>';
+  document.getElementById('ckWins').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function cancelCheckinEdit(){
+  editingCheckin=null;
+  ['ckWins','ckBlocks','ckNext'].forEach(id=>document.getElementById(id).value='');
+  ['rit1','rit2','rit3','rit4'].forEach(id=>document.getElementById(id).checked=false);
+  document.getElementById('ckSaveBtn').textContent='점검 저장';
+  document.getElementById('ckEditNote').innerHTML='';
+}
+function addCheckin(){
+  const btn=document.getElementById('ckSaveBtn');
+  const flash=(t,back)=>{ btn.textContent=t; setTimeout(()=>btn.textContent=back,2200); };
+  const w=document.getElementById('ckWins').value.trim(),
+        b=document.getElementById('ckBlocks').value.trim(),
+        n=document.getElementById('ckNext').value.trim();
+  const ritual=['rit1','rit2','rit3','rit4'].map(id=>document.getElementById(id).checked);
+  if(!w&&!b&&!n&&!ritual.some(x=>x)){ flash('기록할 내용이 없습니다 — 체크 또는 한 줄이라도',editingCheckin!=null?'수정 저장':'점검 저장'); return; }
+  if(editingCheckin!=null&&S.checkins[editingCheckin]){
+    const c=S.checkins[editingCheckin];
+    c.wins=w; c.blocks=b; c.next=n; c.ritual=ritual; c.edited=new Date().toISOString().slice(0,10);
+    cancelCheckinEdit();
+    persist(); renderAll();
+    const nb=document.getElementById('ckSaveBtn');
+    if(nb){ nb.textContent='수정 저장됨 ✓'; setTimeout(()=>nb.textContent='점검 저장',2200); }
+    return;
+  }
+  const allTasks=S.shortGoals.flatMap(g=>g.tasks||[]);
+  S.checkins.unshift({date:new Date().toISOString().slice(0,10),wins:w,blocks:b,next:n,ritual,
+    snap:{td:allTasks.filter(t=>t.done).length,tt:allTasks.length,
+          gd:S.shortGoals.filter(g=>g.progress>=100).length,gt:S.shortGoals.length}});
+  ['ckWins','ckBlocks','ckNext'].forEach(id=>document.getElementById(id).value='');
+  ['rit1','rit2','rit3','rit4'].forEach(id=>document.getElementById(id).checked=false);
+  persist(); renderAll();
+  const nb=document.getElementById('ckSaveBtn');
+  if(nb){ nb.textContent='저장됨 ✓ — 아래 이력에 추가되었습니다'; setTimeout(()=>nb.textContent='점검 저장',2200); }
+}
+function renderCheckins(){
+  const log=document.getElementById('checkinLog'); log.innerHTML='';
+  if(!S.checkins.length){ log.innerHTML='<div class="empty">첫 점검을 기록해 보십시오.</div>'; return; }
+  S.checkins.forEach((c,idx)=>{
+    const d=document.createElement('div'); d.className='checkin-item';
+    const rit=c.ritual?'점검 의식 '+c.ritual.filter(x=>x).length+'/4 ('+RITUALS.filter((_,i)=>c.ritual[i]).join(', ')+')':'';
+    const snap=c.snap?`<span class="snap">기록 시점 — 과업 ${c.snap.td}/${c.snap.tt} · 단기 목표 ${c.snap.gd}/${c.snap.gt} 완료</span>`:'';
+    d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+      <span><span class="d">${c.date}</span>${c.edited?' <span class="snap">(수정: '+c.edited+')</span>':''} ${snap}</span>
+      <span style="display:flex;gap:5px;flex:none">
+        <button class="btn xs ghost" type="button">수정</button>
+        <button class="btn xs ghost" type="button" style="border-color:var(--vermilion);color:var(--vermilion)">삭제</button>
+      </span></div>
+      ${rit?'✦ '+esc(rit)+'<br>':''}
+      ${c.wins?'✦ 잘된 것: '+esc(c.wins)+'<br>':''}
+      ${c.blocks?'✦ 막힌 것: '+esc(c.blocks)+'<br>':''}
+      ${c.next?'✦ 다음 조정: '+esc(c.next):''}`;
+    const [eb,db]=d.querySelectorAll('button');
+    eb.onclick=()=>editCheckin(idx);
+    db.onclick=ev=>confirm2(ev.target,'한 번 더 클릭 시 삭제',()=>{
+      S.checkins.splice(idx,1);
+      if(editingCheckin===idx) cancelCheckinEdit();
+      else if(editingCheckin!=null&&editingCheckin>idx) editingCheckin--;
+      persist(); renderAll();
+    });
+    log.appendChild(d);
+  });
+}
+
+/* 대시보드 */
+function renderDash(){
+  const avgL=S.longGoals.length?Math.round(S.longGoals.reduce((a,g)=>a+g.progress,0)/S.longGoals.length):0;
+  const avgS=S.shortGoals.length?Math.round(S.shortGoals.reduce((a,g)=>a+g.progress,0)/S.shortGoals.length):0;
+  const doneS=S.shortGoals.filter(g=>g.progress>=100).length;
+  const allTasks=S.shortGoals.flatMap(g=>g.tasks||[]);
+  const taskD=allTasks.filter(t=>t.done).length;
+  const pctSG=S.shortGoals.length?Math.round(doneS/S.shortGoals.length*100):0;
+  const pctTK=allTasks.length?Math.round(taskD/allTasks.length*100):0;
+  const bar=p=>`<div class="bar"><i class="${p>=100?'full':''}" style="width:${Math.min(p,100)}%"></i></div>`;
+  document.getElementById('statRow').innerHTML=`
+    <div class="stat"><div class="num">${S.top5.length}</div><div class="lbl">핵심 가치</div></div>
+    <div class="stat"><div class="num">${avgL}%</div><div class="lbl">중장기 평균 진행률</div>${bar(avgL)}</div>
+    <div class="stat"><div class="num">${avgS}%</div><div class="lbl">단기 평균 진행률</div>${bar(avgS)}</div>
+    <div class="stat"><div class="num">${doneS}/${S.shortGoals.length}</div><div class="lbl">완료된 단기 목표</div>${bar(pctSG)}</div>
+    <div class="stat"><div class="num">${taskD}/${allTasks.length}</div><div class="lbl">완료된 과업</div>${bar(pctTK)}</div>
+    <div class="stat"><div class="num">${S.checkins.length}</div><div class="lbl">주간 점검 횟수</div></div>`;
+
+  const al=document.getElementById('alignList'); al.innerHTML='';
+  if(!S.top5.length){ al.innerHTML='<div class="empty">'+tlink('values')+' 탭에서 핵심 가치를 먼저 정하십시오.</div>'; }
+  else{
+    S.top5.forEach(v=>{
+      const linked=S.longGoals.filter(g=>g.values.includes(v)).length;
+      const hasVision=!!(S.visionByValue[v]&&S.visionByValue[v].trim());
+      const domCnt=S.domainValues?['work','growth','relation','health'].filter(d=>S.domainValues[d].includes(v)).length:0;
+      const li=document.createElement('li');
+      li.innerHTML=`<b style="color:var(--ink)">${esc(v)}</b> — 비전 장면 ${hasVision?'<span style="color:var(--sage)">✓</span>':'<span style="color:var(--vermilion)">⚠ 미작성</span>'} · 삶의 영역 ${domCnt?'<span style="color:var(--sage)">'+domCnt+'개 ✓</span>':'<span style="color:var(--vermilion)">⚠ 미연결</span>'} · 중장기 목표 ${linked}개${linked===0?' <span style="color:var(--vermilion)">⚠</span>':''}`;
+      al.appendChild(li);
+    });
+    const orphan=S.longGoals.filter(g=>!g.values.length).length;
+    if(orphan){ const li=document.createElement('li'); li.innerHTML=`<span style="color:var(--vermilion)">⚠ 가치와 연결되지 않은 목표 ${orphan}개 — 정렬을 점검하십시오</span>`; al.appendChild(li); }
+  }
+
+  const due=document.getElementById('dueSoon'); due.innerHTML='';
+  const today=new Date(); today.setHours(0,0,0,0);
+  const soon=S.shortGoals.filter(g=>g.deadline&&g.progress<100).map(g=>({g,dd:Math.ceil((new Date(g.deadline)-today)/86400000)})).filter(x=>x.dd<=14).sort((a,b)=>a.dd-b.dd);
+  if(!soon.length) due.innerHTML='<div class="empty">14일 이내 마감 목표가 없습니다.</div>';
+  else soon.forEach(({g,dd})=>{
+    const d=document.createElement('div'); d.className='checkin-item';
+    d.innerHTML=`<span class="badge due">${dd>=0?'D-'+dd:'기한 경과'}</span> ${esc(g.title)} <span style="color:var(--muted)">(${g.progress}%)</span>`;
+    due.appendChild(d);
+  });
+
+  const rc=document.getElementById('recentCheckin');
+  rc.innerHTML = S.checkins.length
+    ? `<div class="checkin-item"><span class="d">${S.checkins[0].date}</span><br>${esc(S.checkins[0].next||S.checkins[0].wins||'')}</div>`
+    : '<div class="empty">'+tlink('review')+' 탭에서 첫 점검을 기록하십시오.</div>';
+}
+
+/* 연결 지도 */
+function trunc(s,n){ s=s||''; return s.length>n? s.slice(0,n-1)+'…':s; }
+function renderMap(){
+  const box=document.getElementById('mapBox'), lg=document.getElementById('mapLegend');
+  if(!box) return;
+  if(!S.top5.length&&!S.longGoals.length){
+    box.innerHTML='<div class="empty">①~④ 탭을 작성하면 가치 → 중장기 → 단기로 이어지는 지도가 그려집니다. 먼저 '+tlink('values')+'부터 시작하십시오.</div>';
+    lg.textContent=''; return;
+  }
+  const colX=[20,310,600,890], colW=250, TOP=52, W=1160;
+  const DOMS=[['work','일 · 기여'],['growth','배움 · 성장'],['relation','관계 · 연결'],['health','건강 · 일상']];
+  const vals=S.top5, longs=S.longGoals, shorts=S.shortGoals;
+  const VCOLORS=['#2b4a6f','#b4452e','#6b7d5e','#a8762e','#7d4a6f'];
+  const vColor=v=>VCOLORS[Math.max(vals.indexOf(v),0)%VCOLORS.length];
+  const vMarker=v=>'arr'+(Math.max(vals.indexOf(v),0)%VCOLORS.length);
+  lg.innerHTML='화살표 = 가치에서 흘러나가는 방향 (← 삶의 모습 · 실행 →) · 선 색 = 가치의 계보'
+    +vals.map(v=>`<span style="display:inline-block;margin-left:12px;white-space:nowrap"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${vColor(v)};margin-right:4px;vertical-align:-1px"></span>${esc(v)}</span>`).join('')
+    +'<br>노드 채움 = 진행률 · 초록 = 완료 · 클릭 = 사슬 강조(다시 클릭 해제) · 선이 닿지 않은 노드 = 정렬 점검 필요';
+  const rows=Math.max(DOMS.length,vals.length,longs.length,shorts.length,1);
+  const H=Math.max(rows*68+TOP+16,310);
+  const yPos=(n,i)=>TOP+(H-TOP-16)/Math.max(n,1)*(i+0.5);
+  const pos={};
+  DOMS.forEach(([k],i)=>pos['d:'+k]={x:colX[0],y:yPos(DOMS.length,i)});
+  vals.forEach((v,i)=>pos['v:'+v]={x:colX[1],y:yPos(vals.length,i)});
+  longs.forEach((g,i)=>pos['l:'+g.id]={x:colX[2],y:yPos(longs.length,i)});
+  shorts.forEach((g,i)=>pos['s:'+g.id]={x:colX[3],y:yPos(shorts.length,i)});
+  let svg='<defs>'
+    +VCOLORS.map((c,i)=>`<marker id="arr${i}" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${c}" fill-opacity="0.7"/></marker>`).join('')
+    +'<marker id="arrg" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9a917f" fill-opacity="0.7"/></marker></defs>'
+    +`<text x="${colX[0]}" y="24" class="mcol">삶의 영역 (비전)</text>
+    <text x="${colX[1]}" y="24" class="mcol" style="fill:#b4452e">가치 — 중심</text>
+    <text x="${colX[2]}" y="24" class="mcol">중장기 목표</text>
+    <text x="${colX[3]}" y="24" class="mcol">단기 목표</text>`;
+  const mkLink=(a,b,color,mk)=>{const p=pos[a],q=pos[b];if(!p||!q)return'';
+    let x1,x2;
+    if(p.x<q.x){ x1=p.x+colW; x2=q.x-8; } else { x1=p.x; x2=q.x+colW+8; }
+    const y1=p.y,y2=q.y,mx=(x1+x2)/2;
+    return `<path class="mlink" data-a="${a}" data-b="${b}" style="stroke:${color}" marker-end="url(#${mk})" d="M${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}"/>`;};
+  // 가치 → 삶의 영역 (왼쪽으로 흐름)
+  vals.forEach(v=>DOMS.forEach(([k])=>{
+    if(((S.domainValues&&S.domainValues[k])||[]).includes(v)) svg+=mkLink('v:'+v,'d:'+k,vColor(v),vMarker(v));
+  }));
+  // 가치 → 중장기 (오른쪽으로 흐름)
+  longs.forEach(g=>(g.values||[]).forEach(v=>{
+    if(vals.includes(v)) svg+=mkLink('v:'+v,'l:'+g.id,vColor(v),vMarker(v));
+  }));
+  // 중장기 → 단기 (부모의 첫 가치 색 계승, 없으면 회색)
+  shorts.forEach(g=>{
+    const p=longs.find(x=>x.id===g.parentId);
+    const fv=p&&(p.values||[]).find(v=>vals.includes(v));
+    svg+=mkLink('l:'+g.parentId,'s:'+g.id, fv?vColor(fv):'#9a917f', fv?vMarker(fv):'arrg');
+  });
+  const mkNode=(key,title,sub,prog,stroke,accent)=>{
+    const p=pos[key],h=46;
+    const fw=prog==null?0:Math.round((colW-2)*Math.min(prog,100)/100);
+    return `<g class="mnode" data-key="${key}" transform="translate(${p.x},${p.y-h/2})">
+      <rect width="${colW}" height="${h}" rx="10" fill="#ffffff"/>
+      ${fw>0?`<rect x="1" y="1" width="${fw}" height="${h-2}" rx="9" fill="${prog>=100?'#a9bd9b':'#cdd9e8'}"/>`:''}
+      ${accent?`<rect x="3" y="7" width="4" height="${h-14}" rx="2" fill="${accent}"/>`:''}
+      <rect width="${colW}" height="${h}" rx="10" fill="none" stroke="${stroke||'#d8cfba'}" stroke-width="${stroke?'1.8':'1'}"/>
+      <text x="${accent?13:10}" y="19" font-weight="500">${esc(trunc(title,22))}</text>
+      <text x="${accent?13:10}" y="36" fill="#7a715f" font-size="10.5">${esc(trunc(sub,36))}</text>
+    </g>`;
+  };
+  const today=new Date(); today.setHours(0,0,0,0);
+  DOMS.forEach(([k,label])=>{
+    const cnt=((S.domainValues&&S.domainValues[k])||[]).filter(v=>vals.includes(v)).length;
+    const hasTxt=!!(S.vision[k]&&S.vision[k].trim());
+    svg+=mkNode('d:'+k,label,(hasTxt?'비전 ✓':'비전 미작성')+' · 연결 가치 '+cnt+'개',null);
+  });
+  vals.forEach(v=>{
+    const scene=(S.visionByValue&&S.visionByValue[v]&&S.visionByValue[v].trim())?'장면 ✓':'장면 미작성';
+    const nGoals=longs.filter(g=>(g.values||[]).includes(v)).length;
+    svg+=mkNode('v:'+v,v,scene+' · 목표 '+nGoals+'개',null,vColor(v));
+  });
+  longs.forEach(g=>{
+    const kids=shorts.filter(s=>s.parentId===g.id);
+    const kd=kids.filter(s=>s.progress>=100).length;
+    const fv=(g.values||[]).find(v=>vals.includes(v));
+    svg+=mkNode('l:'+g.id,g.title,g.horizon+' · 단기 '+kd+'/'+kids.length,g.progress,null,fv?vColor(fv):null);
+  });
+  shorts.forEach(g=>{
+    const t=g.tasks||[]; const td=t.filter(x=>x.done).length;
+    let dd='';
+    if(g.deadline){ const n=Math.ceil((new Date(g.deadline)-today)/86400000); dd=(n>=0?'D-'+n:'기한 경과')+' · '; }
+    const p=longs.find(x=>x.id===g.parentId);
+    const fv=p&&(p.values||[]).find(v=>vals.includes(v));
+    svg+=mkNode('s:'+g.id,g.title,dd+'과업 '+td+'/'+t.length,g.progress,null,fv?vColor(fv):null);
+  });
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="가치 목표 연결 지도">${svg}</svg>`;
+  const svgEl=box.querySelector('svg'); let active=null;
+  const domsOf=v=>DOMS.filter(([k])=>S.domainValues&&S.domainValues[k]&&S.domainValues[k].includes(v)).map(([k])=>'d:'+k);
+  const downV=(v,set)=>{ longs.filter(g=>(g.values||[]).includes(v)).forEach(g=>{ set.add('l:'+g.id);
+    shorts.filter(s=>s.parentId===g.id).forEach(s=>set.add('s:'+s.id)); }); };
+  const related=key=>{
+    const set=new Set([key]);
+    if(key.startsWith('d:')){ const k=key.slice(2);
+      (((S.domainValues&&S.domainValues[k])||[])).filter(v=>vals.includes(v)).forEach(v=>{ set.add('v:'+v); downV(v,set); });
+    } else if(key.startsWith('v:')){ const v=key.slice(2);
+      domsOf(v).forEach(d=>set.add(d)); downV(v,set);
+    } else if(key.startsWith('l:')){ const g=longs.find(x=>'l:'+x.id===key);
+      if(g){ (g.values||[]).forEach(v=>{ set.add('v:'+v); domsOf(v).forEach(d=>set.add(d)); });
+        shorts.filter(s=>s.parentId===g.id).forEach(s=>set.add('s:'+s.id)); }
+    } else { const s=shorts.find(x=>'s:'+x.id===key);
+      if(s){ set.add('l:'+s.parentId); const p=longs.find(x=>x.id===s.parentId);
+        if(p)(p.values||[]).forEach(v=>{ set.add('v:'+v); domsOf(v).forEach(d=>set.add(d)); }); } }
+    return set;
+  };
+  const clear=()=>{ active=null; svgEl.querySelectorAll('.dim').forEach(x=>x.classList.remove('dim')); };
+  svgEl.querySelectorAll('.mnode').forEach(n=>{
+    n.addEventListener('click',e=>{
+      e.stopPropagation();
+      const key=n.dataset.key;
+      if(active===key){ clear(); return; }
+      active=key; const set=related(key);
+      svgEl.querySelectorAll('.mnode').forEach(m=>m.classList.toggle('dim',!set.has(m.dataset.key)));
+      svgEl.querySelectorAll('.mlink').forEach(l=>l.classList.toggle('dim',!(set.has(l.dataset.a)&&set.has(l.dataset.b))));
+    });
+  });
+  svgEl.addEventListener('click',clear);
+}
+
+/* 주간 배치 계획 (A안) */
+const DAYS=['미정','월','화','수','목','금','토','일'];
+function weekGoals(){
+  return S.shortGoals.filter(g=>g.progress<100)
+    .map(g=>({g,open:(g.tasks||[]).filter(t=>!t.done)}));
+}
+function weekTasks(){ return weekGoals(); }
+function goalDays(g){
+  const toArr=v=>Array.isArray(v)?v:(typeof v==='string'&&v&&v!=='미정'?[v]:[]);
+  let days=toArr(S.weekPlan[g.id]);
+  if(!days.length){
+    const set=new Set();
+    (g.tasks||[]).forEach(t=>toArr(S.weekPlan[t.id]).forEach(d=>set.add(d)));
+    toArr(S.weekPlan['goal-'+g.id]).forEach(d=>set.add(d));
+    days=[...set];
+    if(days.length){ S.weekPlan[g.id]=days; } // 과거 과업 단위 지정을 목표 단위로 병합
+  }
+  return days;
+}
+function renderWeekPlan(){
+  const box=document.getElementById('weekPlanBox'); if(!box) return;
+  if(!S.weekPlan) S.weekPlan={};
+  const items=weekGoals();
+  if(!items.length){ box.innerHTML='<div class="empty">미완료 단기 목표가 없습니다. '+tlink('short')+' 탭에서 목표를 수립하십시오.</div>'; return; }
+  box.innerHTML='';
+  items.forEach(({g,open})=>{
+    const sel=goalDays(g);
+    const row=document.createElement('div'); row.className='task'; row.style.alignItems='flex-start';
+    const chips=['월','화','수','목','금','토','일'].map(d=>
+      `<button type="button" class="chip daychip ${sel.includes(d)?'on':''}" data-d="${d}" aria-pressed="${sel.includes(d)}">${d}</button>`).join('');
+    const taskList=open.length
+      ? '<div class="snap" style="margin-top:3px;line-height:1.6">'+open.map(t=>'· '+esc(t.text)).join('<br>')+'</div>'
+      : '<div class="snap" style="margin-top:3px;color:var(--vermilion)">(과업 미분해)</div>';
+    row.innerHTML=`<span style="display:flex;gap:3px;flex:none;flex-wrap:wrap;max-width:206px">${chips}</span>
+      <span style="flex:1"><span style="font-weight:500">${esc(g.title)}</span> <span class="snap">${g.deadline?'· 마감 '+esc(g.deadline):''}</span>${taskList}</span>`;
+    row.querySelectorAll('.daychip').forEach(b=>{
+      b.onclick=()=>{
+        const d=b.dataset.d; let arr=goalDays(g);
+        arr=arr.includes(d)?arr.filter(x=>x!==d):[...arr,d];
+        S.weekPlan[g.id]=arr; persist(); renderWeekPlan();
+      };
+    });
+    box.appendChild(row);
+    // 과업 추가/분해 인라인 패널 (목표 행에 종속)
+    const sw=document.createElement('div');
+    sw.style.cssText='margin:0 0 14px 0;width:100%';
+    sw.innerHTML=`<button class="btn xs ghost" type="button">＋ ${open.length?'과업 추가':'과업으로 나누기'}</button><div class="splitBox" style="display:none;margin-top:7px"></div>`;
+    const tg=sw.querySelector('button'), sb=sw.querySelector('.splitBox');
+    tg.onclick=()=>{
+      if(sb.style.display!=='none'){ sb.style.display='none'; return; }
+      sb.style.display='block';
+      sb.innerHTML=`<div style="display:flex;gap:6px;flex-wrap:wrap">
+          <input type="text" placeholder="과업 직접 입력 — 하루에 끝낼 크기로" style="flex:1;min-width:200px;padding:6px 9px;font-size:.84rem">
+          <button class="btn xs" type="button">추가</button>
+          <button class="btn xs ghost" type="button">AI 분해 제안</button>
+        </div><div class="aiSplitOut" style="margin-top:7px"></div>`;
+      const btns=sb.querySelectorAll('button'), inp=sb.querySelector('input');
+      const addT=()=>{ const v=inp.value.trim(); if(!v) return;
+        if(!g.tasks) g.tasks=[]; g.tasks.push({id:uid(),text:v,done:false});
+        persist(); renderWeekPlan(); renderShortList(); renderDash(); };
+      btns[0].onclick=addT;
+      inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); addT(); } };
+      btns[1].onclick=()=>aiSplitGoal(g, sb.querySelector('.aiSplitOut'), btns[1]);
+      inp.focus();
+    };
+    box.appendChild(sw);
+  });
+}
+async function aiSplitGoal(g,out,btn){
+  if(!IN_CLAUDE&&!getAIConf().key){
+    out.innerHTML='<span class="snap">AI 분해는 키 연결 후 사용할 수 있습니다 — '+tlink('long')+' 탭 AI 카드에서 키를 연결하거나, 왼쪽 입력칸으로 직접 나누십시오.</span>';
+    return;
+  }
+  const prompt='다음 단기 목표를 하루에 끝낼 수 있는 구체적 과업 3~6개로 분해하라.'
+    +'\n목표: '+g.title
+    +(g.deadline?'\n마감: '+g.deadline:'')
+    +(g.ifThen?'\n실행의도: '+g.ifThen:'')
+    +'\n각 과업은 측정 가능한 결과 중심의 한 문장으로 쓴다. 반드시 JSON 문자열 배열만 출력하라. 마크다운 금지. 형식: ["과업1","과업2"]';
+  btn.disabled=true; const ot=btn.textContent; btn.textContent='분해 중…';
+  try{
+    const text=await aiCall(prompt,600);
+    const list=parseAIJSON(text).map(x=>typeof x==='string'?x:(x.task||x.text||'')).filter(Boolean);
+    out.innerHTML='';
+    list.forEach(tx=>{
+      const r=document.createElement('div'); r.className='task';
+      r.innerHTML=`<span>· ${esc(tx)}</span><button class="btn xs" type="button" style="margin-left:auto;flex:none">＋ 추가</button>`;
+      r.querySelector('button').onclick=ev=>{
+        if(!g.tasks) g.tasks=[]; g.tasks.push({id:uid(),text:tx,done:false});
+        ev.target.textContent='추가됨 ✓'; ev.target.disabled=true;
+        persist(); renderShortList(); renderDash();
+      };
+      out.appendChild(r);
+    });
+    out.insertAdjacentHTML('beforeend','<div style="margin-top:6px"><button class="btn xs" type="button" onclick="renderWeekPlan()">완료 — 목록 갱신</button><span class="snap" style="margin-left:8px">원하는 과업만 골라 추가한 뒤 누르십시오</span></div>');
+  }catch(e){
+    out.innerHTML='<span class="snap" style="color:var(--vermilion)">분해 생성 실패 — 다시 시도하십시오.</span>';
+  }
+  btn.disabled=false; btn.textContent=ot;
+}
+function buildDistributePrompt(){
+  const payload=weekGoals().map(({g,open})=>({id:g.id,goal:g.title,deadline:g.deadline||null,tasks:open.map(t=>t.text)}));
+  return '다음 단기 목표들을 다음 주 월~일에 배분하라. 배분 단위는 목표다. 원칙: 1) 마감이 가까운 목표 우선 2) 과업이 많거나 분량이 큰 목표는 2~4개 요일에 분산 3) 요일 간 부담 균형.\n'
+    +JSON.stringify(payload)
+    +'\n반드시 JSON 배열만 출력하라. 마크다운 금지. 형식: [{"id":"목표id","days":["월","수"]}] (요일은 월|화|수|목|금|토|일 중 1개 이상)';
+}
+function applyDistList(list){
+  let n=0;
+  const norm=d=>{ const c=String(d||'').trim().charAt(0); return '월화수목금토일'.includes(c)&&c?c:null; };
+  list.forEach(a=>{
+    if(a==null||a.id==null) return;
+    const raw=Array.isArray(a.days)?a.days:(a.days?[a.days]:(a.day?[a.day]:[]));
+    const ds=[...new Set(raw.map(norm).filter(Boolean))];
+    if(ds.length){ S.weekPlan[a.id]=ds; n++; }
+  });
+  persist(); renderWeekPlan(); return n;
+}
+async function aiDistribute(){
+  const btn=document.getElementById('aiDistBtn');
+  const items=weekTasks(); if(!items.length) return;
+  const box=document.getElementById('distPaste');
+  if(!IN_CLAUDE&&!getAIConf().key){
+    box.innerHTML=aiKeyPanel()
+      +`<div class="snap" style="margin:12px 0 6px">또는 키 없이 — 프롬프트 복사 방식:</div>
+        <button class="btn small ghost" type="button" onclick="distCopyFlow(this)">배분 프롬프트 복사</button>
+        <div id="distPasteWrap" style="margin-top:8px"></div>`;
+    return;
+  }
+  btn.disabled=true; btn.textContent='배분 제안 생성 중…';
+  try{
+    const text=await aiCall(buildDistributePrompt(),800);
+    const n=applyDistList(parseAIJSON(text));
+    box.innerHTML = n>0
+      ? '<p class="snap">✓ '+n+'개 항목의 요일이 자동 지정되었습니다 — 위 드롭다운에서 확인·수정하십시오.'
+      : '<div class="empty">AI 응답에서 적용할 수 있는 요일을 찾지 못했습니다. 다시 시도해 보십시오.</div>';
+  }catch(e){
+    box.innerHTML='<div class="empty">배분 생성 실패 — 네트워크를 확인하고 다시 시도하십시오.</div>';
+  }
+  btn.disabled=false; btn.textContent='AI 요일 배분 제안';
+}
+function distCopyFlow(btn){
+  copyText(buildDistributePrompt(),btn,'복사됨 ✓');
+  document.getElementById('distPasteWrap').innerHTML=
+    `<p class="snap" style="margin-bottom:6px">① 복사된 프롬프트를 AI 채팅에 붙여넣고 → ② 받은 응답을 아래에 → ③ 응답 적용.</p>
+    <textarea id="distPasteTa" rows="3" placeholder='AI가 출력한 JSON 응답을 여기에 붙여넣으십시오'></textarea>
+    <div style="margin-top:8px"><button class="btn small" type="button" onclick="applyDistPaste()">응답 적용</button></div>`;
+}
+function applyDistPaste(){
+  const ta=document.getElementById('distPasteTa');
+  try{
+    const list=parseAIJSON(ta.value);
+    if(!Array.isArray(list)) throw new Error('format');
+    const n=applyDistList(list);
+    const w=document.getElementById('distPasteWrap')||document.getElementById('distPaste'); w.innerHTML='<p class="snap">'+n+'개 과업의 요일이 적용되었습니다 ✓</p>';
+  }catch(e){ const w=document.getElementById('distPasteWrap'); if(w) w.insertAdjacentHTML('beforeend','<p class="snap" style="color:var(--vermilion)">응답 해석 실패 — AI 출력에서 [ ]로 둘러싸인 JSON 부분만 붙여넣으십시오.</p>'); }
+}
+function copyPlan(){
+  const items=weekGoals(); if(!items.length) return;
+  const lines=['[주간 배치 계획] '+today10()+' 작성',
+    '아래 단기 목표를 기존 일정과의 충돌 확인 후 캘린더 색상 체계에 맞춰 등록해 주세요. 독서 25분 우선 규칙 유지.',''];
+  const goalLine=({g,open})=>{
+    let s='  - '+g.title+(g.deadline?' (마감 '+g.deadline+')':'');
+    open.forEach(t=>{ s+='\n      · '+t.text; });
+    return s;
+  };
+  DAYS.slice(1).forEach(d=>{
+    const di=items.filter(({g})=>goalDays(g).includes(d));
+    if(di.length){ lines.push(d+'요일:'); di.forEach(it=>lines.push(goalLine(it))); }
+  });
+  const und=items.filter(({g})=>goalDays(g).length===0);
+  if(und.length){ lines.push('요일 미정:'); und.forEach(it=>lines.push(goalLine(it))); }
+  const txt=lines.join('\n');
+  const b=document.getElementById('copyPlanBtn');
+  const done=()=>{ b.textContent='복사됨 ✓ — Claude 채팅에 붙여넣으십시오'; setTimeout(()=>b.textContent='계획 복사',3000); };
+  const fallback=()=>{ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand('copy');done();}catch(e){} ta.remove(); };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fallback);
+  else fallback();
+}
+
+/* 내보내기 · 백업 */
+function dl(name,content,type){
+  const b=new Blob([content],{type});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(b); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+function today10(){ return new Date().toISOString().slice(0,10); }
+function exportWord(){
+  const DL={work:'일 · 기여',growth:'배움 · 성장',relation:'관계 · 연결',health:'건강 · 일상'};
+  let h=`<html><head><meta charset="utf-8"><style>
+    body{font-family:'Malgun Gothic','맑은 고딕',sans-serif;line-height:1.7;color:#1f1c18;max-width:720px}
+    h1{font-size:20pt;border-bottom:3px solid #b4452e;padding-bottom:6px}
+    h2{font-size:14pt;color:#2b4a6f;margin-top:28px;border-left:4px solid #2b4a6f;padding-left:8px}
+    h3{font-size:11.5pt;margin-bottom:2px}
+    .m{color:#7a715f;font-size:10pt} .box{margin:6px 0 14px 12px}
+    table{border-collapse:collapse;width:100%;font-size:10pt}
+    td,th{border:1px solid #c9c0ac;padding:5px 8px;text-align:left}
+    th{background:#efe8d8}</style></head><body>
+    <h1>가치 · 자기실현 대시보드 보고서</h1>
+    <p class="m">작성일: ${today10()} · 2CPlab. 가치 기반 목표 도구</p>`;
+  h+='<h2>① 핵심 가치</h2>';
+  if(S.top5.length) S.top5.forEach((v,i)=>{
+    const sv=S.selected.find(s=>s.name===v)||{};
+    h+=`<div class="box"><h3>${i+1}. ${esc(v)}</h3>
+      <div>의미(왜): ${esc(sv.meaning||'미작성')}</div>
+      <div>실현 장면: ${esc((S.visionByValue&&S.visionByValue[v])||'미작성')}</div></div>`;
+  }); else h+='<p class="m">미작성</p>';
+  h+='<h2>② 자기실현 비전</h2><div class="box">'+esc(S.vision.statement||'미작성')+'</div>';
+  h+='<table><tr><th>삶의 영역</th><th>비전</th><th>연결 가치</th></tr>';
+  Object.keys(DL).forEach(k=>{
+    h+=`<tr><td>${DL[k]}</td><td>${esc(S.vision[k]||'')}</td><td>${esc(((S.domainValues&&S.domainValues[k])||[]).join(', '))}</td></tr>`;
+  });
+  h+='</table><h2>③·④ 목표 체계</h2>';
+  if(S.longGoals.length) S.longGoals.forEach(g=>{
+    h+=`<div class="box"><h3>${esc(g.title)} <span class="m">(${esc(g.horizon)} · 진행 ${g.progress}% · 가치: ${esc((g.values||[]).join(', ')||'미연결')})</span></h3>`;
+    if(g.why) h+=`<div class="m">왜: ${esc(g.why)}</div>`;
+    const kids=S.shortGoals.filter(s=>s.parentId===g.id);
+    if(kids.length){
+      h+='<table><tr><th>단기 목표</th><th>마감</th><th>진행</th><th>과업 (완료=■)</th></tr>';
+      kids.forEach(s=>{
+        const tk=(s.tasks||[]).map(t=>(t.done?'■ ':'□ ')+esc(t.text)).join('<br>');
+        h+=`<tr><td>${esc(s.title)}${s.ifThen?'<br><span class="m">⟶ '+esc(s.ifThen)+'</span>':''}</td><td>${esc(s.deadline||'')}</td><td>${s.progress}%</td><td>${tk}</td></tr>`;
+      });
+      h+='</table>';
+    } else h+='<p class="m">단기 목표 미분해</p>';
+    h+='</div>';
+  }); else h+='<p class="m">미작성</p>';
+  h+='<h2>⑤ 주간 점검 이력</h2>';
+  if(S.checkins.length){
+    h+='<table><tr><th>날짜</th><th>의식</th><th>잘된 것</th><th>막힌 것</th><th>다음 조정</th></tr>';
+    S.checkins.forEach(c=>{
+      h+=`<tr><td>${c.date}</td><td>${c.ritual?c.ritual.filter(x=>x).length+'/4':''}</td><td>${esc(c.wins||'')}</td><td>${esc(c.blocks||'')}</td><td>${esc(c.next||'')}</td></tr>`;
+    });
+    h+='</table>';
+  } else h+='<p class="m">기록 없음</p>';
+  h+='</body></html>';
+  dl('가치대시보드_보고서_'+today10()+'.doc','\ufeff'+h,'application/msword');
+}
+function exportCSV(){
+  const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
+  const rows=[['연결 가치','중장기 목표','기간','중장기 진행률','단기 목표','마감','단기 진행률','실행의도','과업','과업 완료']];
+  S.longGoals.forEach(g=>{
+    const kids=S.shortGoals.filter(s=>s.parentId===g.id);
+    if(!kids.length){ rows.push([(g.values||[]).join('·'),g.title,g.horizon,g.progress+'%','','','','','','']); return; }
+    kids.forEach(s=>{
+      const tk=s.tasks||[];
+      if(!tk.length){ rows.push([(g.values||[]).join('·'),g.title,g.horizon,g.progress+'%',s.title,s.deadline||'',s.progress+'%',s.ifThen||'','','']); return; }
+      tk.forEach(t=>rows.push([(g.values||[]).join('·'),g.title,g.horizon,g.progress+'%',s.title,s.deadline||'',s.progress+'%',s.ifThen||'',t.text,t.done?'완료':'미완']));
+    });
+  });
+  dl('가치대시보드_목표과업_'+today10()+'.csv','\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+}
+function exportJSON(){
+  dl('가치대시보드_백업_'+today10()+'.json',JSON.stringify(S,null,1),'application/json');
+}
+function doFullReset(){
+  exportJSON(); // 실수 대비: 삭제 직전 상태를 백업 파일로 자동 다운로드
+  S={
+    selected:[], top5:[],
+    vision:{statement:'',work:'',growth:'',relation:'',health:''},
+    visionByValue:{},
+    domainValues:{work:[],growth:[],relation:[],health:[]},
+    weekPlan:{},
+    longGoals:[], shortGoals:[], checkins:[]
+  };
+  lgSelected=[]; editingCheckin=null;
+  persist(); renderAll();
+  setSaveState('전체 초기화 완료 — 직전 데이터는 백업 파일로 다운로드되었습니다',6000);
+}
+function restoreFromText(txt){
+  const msg=document.getElementById('backupMsg');
+  try{
+    const parsed=JSON.parse(String(txt).replace(/^\ufeff/,'').trim());
+    if(!parsed||typeof parsed!=='object'||(!parsed.selected&&!parsed.longGoals&&!parsed.checkins)) throw new Error('백업 형식이 아닙니다');
+    S={...S,...parsed};
+    lgSelected=[]; editingCheckin=null;
+    persist(); renderAll();
+    const m2=document.getElementById('backupMsg'); // renderAll 이후 재취득
+    if(m2) m2.innerHTML='<span style="color:var(--sage)">✓ 복원 완료 — 가치 '+(S.top5||[]).length+'개 · 중장기 '+S.longGoals.length+'개 · 단기 '+S.shortGoals.length+'개 · 점검 '+S.checkins.length+'건이 적용되었습니다.</span>';
+    setSaveState('백업 복원 완료 ✓',5000);
+    const pb=document.getElementById('pasteRestoreBox'); if(pb) pb.style.display='none';
+    return true;
+  }catch(e){
+    if(msg) msg.innerHTML='<span style="color:var(--vermilion)">복원 실패 — '+esc(e.message||'올바른 백업 파일(.json)인지 확인하십시오')+'</span>';
+    return false;
+  }
+}
+function togglePasteRestore(){
+  const b=document.getElementById('pasteRestoreBox');
+  b.style.display=(b.style.display==='none')?'block':'none';
+}
+function importJSON(ev){
+  const f=ev.target.files[0]; if(!f) return;
+  const msg=document.getElementById('backupMsg');
+  if(msg) msg.textContent='파일을 읽는 중…';
+  const r=new FileReader();
+  r.onload=()=>{ restoreFromText(r.result); ev.target.value=''; };
+  r.onerror=()=>{ if(msg) msg.innerHTML='<span style="color:var(--vermilion)">파일을 읽지 못했습니다 — "붙여넣기 복원"을 이용해 보십시오.</span>'; ev.target.value=''; };
+  r.readAsText(f);
+}
+
+
+/* 주간 계획표 출력 · 새 주 시작 */
+function buildWeekSheetHTML(){
+  const items=weekGoals();
+  const dayRows=['월','화','수','목','금','토','일'].map(d=>{
+    const di=items.filter(({g})=>goalDays(g).includes(d));
+    const cells=di.map(({g,open})=>'<div class="it">☐ <b>'+esc(g.title)+'</b><span class="g">'+(g.deadline?' · ~'+esc(g.deadline):'')+'</span>'
+      +(open.length?'<div class="g" style="margin:2px 0 0 16px">'+open.map(t=>'· '+esc(t.text)).join('<br>')+'</div>':'')
+      +'</div>').join('')||'<div class="it none">—</div>';
+    return '<tr><th>'+d+'</th><td>'+cells+'</td></tr>';
+  }).join('');
+  const und=items.filter(({g})=>goalDays(g).length===0);
+  const undHtml=und.length
+    ? '<p class="m" style="margin-top:10px"><b>요일 미정:</b> '+und.map(({g})=>esc(g.title)).join(' · ')+'</p>'
+    : '';
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>주간 실행 계획표</title><style>
+    @page{size:A4;margin:16mm}
+    body{font-family:'Malgun Gothic','맑은 고딕',sans-serif;color:#1f1c18}
+    h1{font-size:16pt;border-bottom:3px solid #b4452e;padding-bottom:5px;margin-bottom:4px}
+    .m{color:#7a715f;font-size:9pt}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{border:1px solid #c9c0ac;padding:9px 10px;vertical-align:top;font-size:10pt}
+    th{background:#efe8d8;width:44px;text-align:center;font-size:11pt}
+    .it{margin:4px 0;line-height:1.5}
+    .g{color:#7a715f;font-size:8.5pt}
+    .none{color:#c2bba9}
+    .foot{margin-top:16px;font-size:8.5pt;color:#7a715f;text-align:right}
+  </style></head><body>
+  <h1>주간 실행 계획표</h1>
+  <p class="m">작성일 ${today10()} · 완료한 항목의 ☐에 ✔ 표시 · 주말 점검 시 ⑤ 탭에 기록</p>
+  <table>${dayRows}</table>${undHtml}
+  <p class="foot">© 2CPlab. 가치 · 자기실현 대시보드</p>
+  </body></html>`;
+}
+async function ensurePdfLibs(){
+  const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+  if(!window.html2canvas) await load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+  if(!window.jspdf) await load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+}
+async function printWeekPlan(){
+  const msg=document.getElementById('planMsg');
+  if(!weekTasks().length){ msg.textContent='출력할 배치 항목이 없습니다 — 요일을 먼저 지정하십시오.'; return; }
+  const doc=buildWeekSheetHTML();
+  if(!IN_CLAUDE){
+    const w=window.open('','_blank');
+    if(w){ w.document.write(doc); w.document.close(); w.focus(); setTimeout(()=>w.print(),400); return; }
+  }
+  try{
+    msg.textContent='PDF 생성 중… (잠시만)';
+    await ensurePdfLibs();
+    const style=(doc.match(/<style>([\s\S]*?)<\/style>/)||['',''])[1].replace(/@page[^}]*\}/,'');
+    const inner=doc.replace(/^[\s\S]*<body>/,'').replace(/<\/body>[\s\S]*$/,'');
+    const host=document.createElement('div');
+    host.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff';
+    host.innerHTML='<style>'+style+'</style><div id="sheetInner" style="padding:34px;background:#fff">'+inner+'</div>';
+    document.body.appendChild(host);
+    const canvas=await html2canvas(host.querySelector('#sheetInner'),{scale:2,backgroundColor:'#ffffff'});
+    host.remove();
+    const {jsPDF}=window.jspdf;
+    const pdf=new jsPDF({unit:'mm',format:'a4'});
+    const wmm=210, hmm=canvas.height*wmm/canvas.width;
+    pdf.addImage(canvas.toDataURL('image/png'),'PNG',0,0,wmm,Math.min(hmm,297));
+    pdf.save('주간계획표_'+today10()+'.pdf');
+    msg.textContent='PDF가 다운로드되었습니다 ✓';
+  }catch(e){
+    dl('주간계획표_'+today10()+'.html','\ufeff'+doc,'text/html');
+    msg.textContent='PDF 생성이 어려운 환경이라 HTML로 내려받았습니다 — 파일을 열어 인쇄(Ctrl+P)에서 PDF로 저장하십시오.';
+  }
+}
+function doResetWeekPlan(){
+  S.weekPlan={}; persist(); renderWeekPlan();
+  const msg=document.getElementById('planMsg'); if(msg) msg.textContent='요일 배치를 비웠습니다 — 새 주를 계획하십시오 ✓';
+}
+
+function renderAll(){
+  renderValueGrid(); renderTopValues(); renderVision();
+  renderLongForm(); renderLongList(); renderShortForm(); renderShortList();
+  renderCheckins(); renderWeekPlan(); renderDash(); renderMap();
+}
+load();
+</script>
+</body>
+</html>
